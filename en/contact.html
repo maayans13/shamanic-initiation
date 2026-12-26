@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact | Shmuel Shaul</title>
+<link rel="alternate" hreflang="he" href="../contact.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Bona+Nova:ital,wght@0,400;0,700;1,400&family=Suez+One&family=Frank+Ruhl+Libre:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="contact.html">
+<header id="site-header"></header>
+<main>
+<section class="page-hero hero-photo-page" style="background-image: linear-gradient(180deg, rgba(14,18,24,0.18) 0%, rgba(14,18,24,0.30) 50%, rgba(14,16,20,0.74) 100%), url('../assets/img/andes-lake.jpg'); background-position: center, 50% 45%; background-size: cover; background-repeat: no-repeat;"><div class="wrap"><span class="kicker">Contact</span><h1>We'd love to hear from you</h1><p class="lead">For questions about journeys, courses and personal sessions – call, write, or leave your details.</p></div></section>
+
+<section class="section"><div class="wrap contact-grid">
+  <dl class="contact-details">
+    <div><dt>Phone</dt><dd><a href="tel:+972546678998" dir="ltr">+972 54-667-8998</a></dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:shamanic.initiation@gmail.com">shamanic.initiation@gmail.com</a></dd></div>
+    <div><dt>Location</dt><dd>Moshav Ofer, Israel, or anywhere in the world</dd></div>
+  </dl>
+  <form id="contact-form" novalidate>
+    <div class="field-row">
+      <label for="f-first">First name<input id="f-first" name="first" required autocomplete="given-name"></label>
+      <label for="f-last">Last name<input id="f-last" name="last" required autocomplete="family-name"></label>
+    </div>
+    <label for="f-email">Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+    <label for="f-subject">Subject<input id="f-subject" name="subject" required></label>
+    <label for="f-msg">Message<textarea id="f-msg" name="message"></textarea></label>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit">Send</button><span class="form-msg" id="form-msg" role="status"></span></div>
+  </form>
+</div></section>
+  <section class="section band-soft" id="letter">
+    <div class="wrap letter-wrap">
+      <div class="letter-text">
+        <span class="kicker">Your letter for today</span>
+        <h2>The Secret of the Letters</h2>
+        <p>Pause for a moment, set an intention, and draw a card. Each of the 22 Hebrew letters carries its own power and light.</p>
+        <div class="letter-actions"><button class="btn" id="draw-btn" type="button">Draw a card</button><a class="link-arrow" href="shop.html">The card deck</a></div>
+      </div>
+      <div class="letter-stage">
+      <div class="letter-card" id="letter-card" role="button" tabindex="0" aria-label="Draw a card" aria-live="polite">
+        <div class="card-inner">
+          <div class="card-face card-back"></div>
+          <div class="card-face card-front"></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="../data/events.en.js"></script>
+<script src="../data/articles.en.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/letters.js"></script>
+</body>
+</html>
