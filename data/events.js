@@ -1,6 +1,7 @@
 // Events list. To add an event, copy one block and change the details.
 // date: YYYY-MM-DD (start day). Events after today appear as upcoming; earlier ones move to "past" automatically.
 // type: journey / course / workshop / ceremony / event (sets the label and the filter on the Upcoming activities page).
+// route: the stops, shown on the Upcoming activities page.
 // Optional for full journeys: dates (text shown as is), photo (file name in assets/img without .jpg),
 // cover (photo for the "next journey" band on the front page; uses photo if missing),
 // body (paragraphs; the first is always shown, the rest open with "read more").
@@ -9,6 +10,7 @@ window.EVENTS = [
     type: "journey",
     title: "מסע למצרים המקודשת",
     date: "2027-04-08",
+    route: "אבו סימבל · פילה · אדפו · קרנק · עמק המלכים · דנדרה · אבידוס · הפירמידות של קהיר · חדש השנה: תל אל־עמרנה",
     dates: "8 – 17 באפריל 2027",
     place: "מצרים",
     photo: "abu-simbel",
@@ -25,6 +27,7 @@ window.EVENTS = [
     type: "journey",
     title: "מסע להר סיני – ליל סדר על פסגת הקתרינה",
     date: "2027-04-19",
+    route: "המרחב ההררי הגבוה של סיני · ליל סדר על פסגת הקתרינה",
     dates: "19 – 25 באפריל 2027",
     place: "סיני",
     photo: "sinai-camels",
@@ -41,6 +44,7 @@ window.EVENTS = [
     type: "journey",
     title: "אל מקורות הגנגה – מסע של פעם בחיים",
     date: "2027-05-15",
+    route: "דלהי · גנגוטרי · הליכה על קרחונים · מעבר קלינדי (5,960 מ׳) · בדרינאת · רישיקש · למיטיבי לכת · עזרה בתיאום טיסות",
     dates: "15 במאי – 4 ביוני 2027",
     place: "הימלאיה, הודו",
     photo: "glacier-walk",
@@ -57,6 +61,7 @@ window.EVENTS = [
     type: "journey",
     title: "עלייה לרגל להר קאילאש ולרמה הטיבטית",
     date: "2027-09-28",
+    route: "להסה · גיאנצה · שיגאצה · מחנה הבסיס של האוורסט (הצד הטיבטי) · הקפת הר קאילאש · קטמנדו · עזרה בתיאום טיסות",
     dates: "28 בספטמבר – 16 באוקטובר 2027",
     place: "טיבט",
     photo: "buddha-peak",
@@ -85,4 +90,12 @@ window.EVENTS = [
     description: "ערב בהנחיית שמואל שאול.",
     link: "contact.html"
   }
+];
+
+// New workshops announced for 2027, dates still to come. Move one into EVENTS (with a date) once it is set.
+window.SOON = [
+  { type: "workshop", title: "תאטרון שמאני" },
+  { type: "workshop", title: "סוד העיבור הרוחני" },
+  { type: "workshop", title: "כישוף עברי" },
+  { type: "workshop", title: "תודעת השוטה" }
 ];

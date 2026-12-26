@@ -4,6 +4,7 @@ window.EVENTS = [
     type: "journey",
     title: "Journey to Sacred Egypt",
     date: "2027-04-08",
+    route: "Abu Simbel · Philae · Edfu · Karnak · Valley of the Kings · Dendera · Abydos · the pyramids of Cairo · new this year: Tell el-Amarna",
     dates: "April 8 – 17, 2027",
     place: "Egypt",
     photo: "abu-simbel",
@@ -20,6 +21,7 @@ window.EVENTS = [
     type: "journey",
     title: "Mount Sinai: Passover Night on the Summit of Mount Catherine",
     date: "2027-04-19",
+    route: "The high mountains of Sinai · Seder night on the summit of Mount Catherine",
     dates: "April 19 – 25, 2027",
     place: "Sinai",
     photo: "sinai-camels",
@@ -36,6 +38,7 @@ window.EVENTS = [
     type: "journey",
     title: "To the Sources of the Ganga: A Once-in-a-Lifetime Journey",
     date: "2027-05-15",
+    route: "Delhi · Gangotri · glacier walking · Kalindi Pass (5,960 m) · Badrinath · Rishikesh · for experienced trekkers · help arranging flights",
     dates: "May 15 – June 4, 2027",
     place: "Himalaya, India",
     photo: "glacier-walk",
@@ -52,6 +55,7 @@ window.EVENTS = [
     type: "journey",
     title: "Pilgrimage to Mount Kailash and the Tibetan Plateau",
     date: "2027-09-28",
+    route: "Lhasa · Gyantse · Shigatse · Everest Base Camp (Tibetan side) · circling Mount Kailash · Kathmandu · help arranging flights",
     dates: "September 28 – October 16, 2027",
     place: "Tibet",
     photo: "buddha-peak",
@@ -80,4 +84,12 @@ window.EVENTS = [
     description: "An evening led by Shmuel Shaul.",
     link: "contact.html"
   }
+];
+
+// New workshops announced for 2027, dates still to come. Keep in step with events.js.
+window.SOON = [
+  { type: "workshop", title: "Shamanic Theatre" },
+  { type: "workshop", title: "The Secret of Spiritual Ibbur (Soul Conception)" },
+  { type: "workshop", title: "Hebrew Magic" },
+  { type: "workshop", title: "The Fool's Consciousness" }
 ];

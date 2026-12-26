@@ -40,7 +40,7 @@
   var EMAIL = "shamanic.initiation@gmail.com";
   // Social links: replace "#" with the real profile addresses
   var INSTAGRAM = "https://www.instagram.com/shmuelshaul/";
-  var FACEBOOK = "#";
+  var FACEBOOK = "https://www.facebook.com/shmuel.shaul";
   var RADIO = "https://radio.eol.co.il/allbroadcasters/shmuel-shaul/";
   var SPOTIFY = "https://open.spotify.com/show/58RBSZP0op3fufgal2pc6q";
   var page = document.body.getAttribute("data-page") || "index.html";
@@ -188,11 +188,21 @@
         '<div class="act-date"><span class="d">' + dt.getDate() + '</span><span class="m">' + T.months[dt.getMonth()] + " " + dt.getFullYear() + "</span></div>" +
         '<div class="act-info"><span class="act-tag">' + (T.actTypes[t] || t) + "</span><h3>" + e.title + "</h3>" +
         '<p class="act-meta">' + (e.dates ? e.dates : "") + (e.dates && e.place ? '<span class="sep">·</span>' : "") + (e.place || "") + "</p>" +
-        (e.description ? '<p class="act-desc">' + e.description + "</p>" : "") + "</div>" +
+        (e.description ? '<p class="act-desc">' + e.description + "</p>" : "") +
+        (e.route ? '<p class="act-route">' + e.route + "</p>" : "") + "</div>" +
         '<a class="btn btn-ghost" href="' + href + '">' + T.details + "</a></article>";
     };
     actEl.innerHTML = upcoming.length ? upcoming.map(actRow).join("")
       : '<div class="empty-note"><p>' + T.emptyEvents + '</p><a class="link-arrow" href="contact.html">' + T.emptyLink + "</a></div>";
+    var soonEl = document.getElementById("soon-list");
+    if (soonEl) {
+      var soon = window.SOON || [];
+      if (soon.length) soonEl.innerHTML = soon.map(function (w) {
+        return '<article class="soon-card"><span class="ws-mark" aria-hidden="true"></span><span class="act-tag">' + (T.actTypes[w.type] || "") + "</span><h3>" + w.title + "</h3>" +
+          (w.description ? "<p>" + w.description + "</p>" : "") + '<p class="soon-note">' + (lang === "he" ? "פרטים מלאים ותאריכים בקרוב" : "Full details and dates coming soon") + "</p></article>";
+      }).join("");
+      else { var sw = document.getElementById("soon-wrap"); if (sw) sw.hidden = true; }
+    }
     if (actFilter && types.length > 1) {
       actFilter.innerHTML = ['<button class="on" data-t="all">' + T.actAll + "</button>"].concat(types.map(function (t) {
         return '<button data-t="' + t + '">' + (T.actTypesPl[t] || t) + "</button>";
