@@ -214,6 +214,25 @@
       });
     }
   }
+  // ---------- 2027 program page ----------
+  var pgEl = document.getElementById("program-journeys");
+  if (pgEl) {
+    var pg = upcoming.filter(function (e) { return e.type === "journey"; });
+    pgEl.innerHTML = pg.map(function (e, i) {
+      var stops = (e.route || "").split(" · ").filter(Boolean);
+      return '<article class="pg-journey' + (i % 2 ? " flip" : "") + '">' +
+        '<figure class="pg-photo"><img src="' + IMG + (e.cover || e.photo) + '.jpg" alt="" loading="lazy"><span class="pg-num">' + ("0" + (i + 1)).slice(-2) + "</span></figure>" +
+        '<div class="pg-text"><p class="pg-dates">' + (e.dates || "") + "</p><h3>" + e.title + "</h3>" +
+        (e.description ? '<p class="pg-lead">' + e.description + "</p>" : "") +
+        (stops.length ? '<ul class="pg-stops">' + stops.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : "") +
+        '<div class="pg-actions"><a class="btn" href="contact.html">' + T.details + '</a><a class="link-arrow" href="journeys.html">' + (lang === "he" ? "על המסע" : "About the journey") + "</a></div></div></article>";
+    }).join("");
+    var pgSoon = document.getElementById("program-workshops");
+    if (pgSoon) pgSoon.innerHTML = (window.SOON || []).map(function (w, i) {
+      return '<article class="pg-ws"><span class="pg-ws-num">' + ("0" + (i + 1)).slice(-2) + "</span><h3>" + w.title + "</h3>" +
+        '<p class="soon-note">' + (lang === "he" ? "פרטים מלאים ותאריכים בקרוב" : "Full details and dates coming soon") + "</p></article>";
+    }).join("");
+  }
   var PJ = window.PAST_JOURNEYS || [];
   var pjEl = document.getElementById("journeys-past");
   if (pjEl) {
