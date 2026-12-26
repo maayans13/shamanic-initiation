@@ -166,8 +166,7 @@
       (e.photo ? '<figure class="jr-photo">' + (e.id ? '<a href="journey.html#' + e.id + '">' : "") + '<img src="' + IMG + e.photo + '.jpg" alt="" loading="lazy"' + (e.photoPos ? ' style="object-position:' + e.photoPos + '"' : "") + '>' + (e.id ? "</a>" : "") + '</figure>' : "") +
       '<div class="jr-text"><p class="jr-when">' + when + (e.place ? '<span class="sep">·</span>' + e.place : "") + "</p>" +
       "<h3>" + (e.id ? '<a class="jr-title-link" href="journey.html#' + e.id + '">' + e.title + "</a>" : e.title) + "</h3>" + paras(e.body) +
-      '<div class="jr-actions"><a class="btn btn-ghost" href="' + (e.link && e.link !== "contact.html" ? e.link : contactFor(e.title)) + '">' + T.details + "</a>" +
-      (e.id ? '<a class="link-arrow" href="journey.html#' + e.id + '">' + T.toPage + "</a>" : "") + "</div></div></article>";
+      '<div class="jr-actions"><a class="btn btn-ghost" href="' + (e.id ? "journey.html#" + e.id : (e.link && e.link !== "contact.html" ? e.link : contactFor(e.title))) + '">' + T.details + "</a></div></div></article>";
   }
   var upEl = document.getElementById("events-upcoming");
   if (upEl && upEl.hasAttribute("data-journeys")) {
@@ -247,7 +246,7 @@
         '<div class="pg-text"><p class="pg-dates">' + (e.dates || "") + "</p><h3>" + e.title + "</h3>" +
         (e.description ? '<p class="pg-lead">' + e.description + "</p>" : "") +
         (stops.length ? '<ul class="pg-stops">' + stops.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : "") +
-        '<div class="pg-actions"><a class="btn" href="' + contactFor(e.title) + '">' + T.details + '</a><a class="link-arrow" href="' + (e.id ? "journey.html#" + e.id : "journeys.html") + '">' + (lang === "he" ? "על המסע" : "About the journey") + "</a></div></div></article>";
+        '<div class="pg-actions"><a class="btn" href="' + (e.id ? "journey.html#" + e.id : contactFor(e.title)) + '">' + T.details + "</a></div></div></article>";
     }).join("");
     var pgSoon = document.getElementById("program-workshops");
     if (pgSoon) pgSoon.innerHTML = (window.SOON || []).map(function (w, i) {
