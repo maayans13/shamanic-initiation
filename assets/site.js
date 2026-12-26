@@ -13,7 +13,7 @@
       fNav: "ניווט", fContact: "יצירת קשר", place: "מושב עופר, או ברחבי העולם", rights: "כל הזכויות שמורות.",
       switchLabel: "EN", switchTitle: "English",
       months: ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"],
-      details: "פרטים והרשמה", actAll: "הכל", actTypes: { journey: "מסע", course: "קורס", workshop: "סדנה", ceremony: "טקס", event: "מפגש" }, actTypesPl: { journey: "מסעות", course: "קורסים", workshop: "סדנאות", ceremony: "טקסים", event: "מפגשים" }, pastK: "מסעות שהיו", prevJ: "המסע הקודם", nextJ: "המסע הבא", more2: "להמשך הקריאה", less: "סגירה", emptyEvents: "המסעות והאירועים הבאים יפורסמו כאן בקרוב.",
+      details: "פרטים והרשמה", toPage: "לעמוד המסע", comingK: "מסע קרוב", routeH: "המסלול", joinH: "רוצים להצטרף?", actAll: "הכל", actTypes: { journey: "מסע", course: "קורס", workshop: "סדנה", ceremony: "טקס", event: "מפגש" }, actTypesPl: { journey: "מסעות", course: "קורסים", workshop: "סדנאות", ceremony: "טקסים", event: "מפגשים" }, pastK: "מסעות שהיו", prevJ: "המסע הקודם", nextJ: "המסע הבא", more2: "להמשך הקריאה", less: "סגירה", emptyEvents: "המסעות והאירועים הבאים יפורסמו כאן בקרוב.",
       emptyLink: "רוצים לשמוע ראשונים? השאירו פרטים", next: "המסע הבא", allJourneys: "לכל המסעות", inMonth: "ב",
       read: "לקריאה", articles: "מאמרים", allArticles: "לכל המאמרים", image: "תמונה",
       formError: "יש למלא שם, שם משפחה, אימייל ונושא.", formThanks: "תודה! הפנייה התקבלה ונחזור אליכם בהקדם."
@@ -28,7 +28,7 @@
       fNav: "Explore", fContact: "Contact", place: "Moshav Ofer, Israel, or anywhere in the world", rights: "All rights reserved.",
       switchLabel: "עב", switchTitle: "עברית",
       months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-      details: "Details and booking", actAll: "All", actTypes: { journey: "Journey", course: "Course", workshop: "Workshop", ceremony: "Ceremony", event: "Gathering" }, actTypesPl: { journey: "Journeys", course: "Courses", workshop: "Workshops", ceremony: "Ceremonies", event: "Gatherings" }, pastK: "Past journeys", prevJ: "Previous journey", nextJ: "Next journey", more2: "Read more", less: "Close", emptyEvents: "Upcoming journeys and events will be announced here soon.",
+      details: "Details and booking", toPage: "The journey page", comingK: "Coming journey", routeH: "The route", joinH: "Would you like to join?", actAll: "All", actTypes: { journey: "Journey", course: "Course", workshop: "Workshop", ceremony: "Ceremony", event: "Gathering" }, actTypesPl: { journey: "Journeys", course: "Courses", workshop: "Workshops", ceremony: "Ceremonies", event: "Gatherings" }, pastK: "Past journeys", prevJ: "Previous journey", nextJ: "Next journey", more2: "Read more", less: "Close", emptyEvents: "Upcoming journeys and events will be announced here soon.",
       emptyLink: "Want to hear first? Leave your details", next: "Next journey", allJourneys: "All journeys", inMonth: "",
       read: "Read", articles: "Articles", allArticles: "All articles", image: "Photo",
       formError: "Please fill in your first name, last name, email and subject.", formThanks: "Thank you! Your message was received and we'll get back to you soon."
@@ -38,6 +38,18 @@
   var PHONE = "054-667-8998";
   var PHONE_INTL = "+972 54-667-8998";
   var EMAIL = "shamanic.initiation@gmail.com";
+  // Forms are sent by email through FormSubmit (formsubmit.co) to this address.
+  // The very first message sends an activation email to this inbox: click "Activate Form" there once.
+  var FORM_TO = "https://formsubmit.co/ajax/" + EMAIL;
+  function sendForm(fields, subject, done) {
+    fields._subject = subject;
+    fields._template = "table";
+    fields._captcha = "false";
+    fields["עמוד / page"] = location.href.split("#")[0];
+    fetch(FORM_TO, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(fields) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { done(r.ok && String(j.success) !== "false"); }); })
+      .catch(function () { done(false); });
+  }
   // Social links: replace "#" with the real profile addresses
   var INSTAGRAM = "https://www.instagram.com/shmuelshaul/";
   var FACEBOOK = "https://www.facebook.com/shmuel.shaul";
@@ -120,6 +132,10 @@
   }
 
   // ---------- Events ----------
+  // link to the contact page that fills in the subject
+  function contactFor(title) {
+    return "contact.html?subject=" + encodeURIComponent((lang === "he" ? "פרטים והרשמה: " : "Details and booking: ") + title);
+  }
   function parse(d) { var p = d.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var events = (window.EVENTS || []).slice().sort(function (a, b) { return parse(a.date) - parse(b.date); });
@@ -131,7 +147,7 @@
     return '<article class="event' + (isPast ? " past" : "") + '">' +
       '<div class="event-date"><span class="d">' + dt.getDate() + '</span><span class="m">' + T.months[dt.getMonth()] + " " + dt.getFullYear() + "</span></div>" +
       "<div><h3>" + e.title + '</h3><p class="where">' + e.place + (e.description ? " · " + e.description : "") + "</p></div>" +
-      (isPast ? "" : '<a class="btn btn-ghost" href="' + (e.link || "contact.html") + '">' + T.details + "</a>") +
+      (isPast ? "" : '<a class="btn btn-ghost" href="' + (e.link && e.link !== "contact.html" ? e.link : contactFor(e.title)) + '">' + T.details + "</a>") +
       "</article>";
   }
   var IMG = (lang === "en" ? "../" : "") + "assets/img/";
@@ -147,10 +163,11 @@
     var dt = parse(e.date);
     var when = e.dates || (dt.getDate() + " " + T.months[dt.getMonth()] + " " + dt.getFullYear());
     return '<article class="jr-feature' + (i % 2 ? " flip" : "") + '">' +
-      (e.photo ? '<figure class="jr-photo"><img src="' + IMG + e.photo + '.jpg" alt="" loading="lazy"' + (e.photoPos ? ' style="object-position:' + e.photoPos + '"' : "") + '></figure>' : "") +
+      (e.photo ? '<figure class="jr-photo">' + (e.id ? '<a href="journey.html#' + e.id + '">' : "") + '<img src="' + IMG + e.photo + '.jpg" alt="" loading="lazy"' + (e.photoPos ? ' style="object-position:' + e.photoPos + '"' : "") + '>' + (e.id ? "</a>" : "") + '</figure>' : "") +
       '<div class="jr-text"><p class="jr-when">' + when + (e.place ? '<span class="sep">·</span>' + e.place : "") + "</p>" +
-      "<h3>" + e.title + "</h3>" + paras(e.body) +
-      '<a class="btn btn-ghost" href="' + (e.link || "contact.html") + '">' + T.details + "</a></div></article>";
+      "<h3>" + (e.id ? '<a class="jr-title-link" href="journey.html#' + e.id + '">' + e.title + "</a>" : e.title) + "</h3>" + paras(e.body) +
+      '<div class="jr-actions"><a class="btn btn-ghost" href="' + (e.link && e.link !== "contact.html" ? e.link : contactFor(e.title)) + '">' + T.details + "</a>" +
+      (e.id ? '<a class="link-arrow" href="journey.html#' + e.id + '">' + T.toPage + "</a>" : "") + "</div></div></article>";
   }
   var upEl = document.getElementById("events-upcoming");
   if (upEl && upEl.hasAttribute("data-journeys")) {
@@ -188,7 +205,7 @@
     upcoming.forEach(function (e) { var t = e.type || "event"; if (types.indexOf(t) < 0) types.push(t); });
     var actRow = function (e) {
       var dt = parse(e.date), t = e.type || "event";
-      var href = t === "journey" ? "journeys.html" : (e.link || "contact.html");
+      var href = t === "journey" ? (e.id ? "journey.html#" + e.id : "journeys.html") : (e.link && e.link !== "contact.html" ? e.link : contactFor(e.title));
       return '<article class="act-row" data-type="' + t + '">' +
         '<div class="act-date"><span class="d">' + dt.getDate() + '</span><span class="m">' + T.months[dt.getMonth()] + " " + dt.getFullYear() + "</span></div>" +
         '<div class="act-info"><span class="act-tag">' + (T.actTypes[t] || t) + "</span><h3>" + e.title + "</h3>" +
@@ -230,7 +247,7 @@
         '<div class="pg-text"><p class="pg-dates">' + (e.dates || "") + "</p><h3>" + e.title + "</h3>" +
         (e.description ? '<p class="pg-lead">' + e.description + "</p>" : "") +
         (stops.length ? '<ul class="pg-stops">' + stops.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : "") +
-        '<div class="pg-actions"><a class="btn" href="contact.html">' + T.details + '</a><a class="link-arrow" href="journeys.html">' + (lang === "he" ? "על המסע" : "About the journey") + "</a></div></div></article>";
+        '<div class="pg-actions"><a class="btn" href="' + contactFor(e.title) + '">' + T.details + '</a><a class="link-arrow" href="' + (e.id ? "journey.html#" + e.id : "journeys.html") + '">' + (lang === "he" ? "על המסע" : "About the journey") + "</a></div></div></article>";
     }).join("");
     var pgSoon = document.getElementById("program-workshops");
     if (pgSoon) pgSoon.innerHTML = (window.SOON || []).map(function (w, i) {
@@ -250,9 +267,48 @@
   }
   // ---------- A single past journey (journey.html#id) ----------
   var jEl = document.getElementById("journey");
-  if (jEl && PJ.length) {
+  var CJ = upcoming.filter(function (e) { return e.type === "journey" && e.id; });
+  var galleryHTML = function (photos) {
+    return '<section class="section band-soft jp-gallery-wrap"><div class="wrap"><div class="jp-gallery">' +
+      photos.map(function (ph) { return '<button class="jp-shot" data-src="' + IMG + ph + '.jpg"><img src="' + IMG + ph + '.jpg" alt="" loading="lazy"></button>'; }).join("") +
+      "</div></div></section>";
+  };
+  var wireBox = function () {
+    var box = document.getElementById("jp-box");
+    jEl.querySelectorAll(".jp-shot").forEach(function (b) {
+      b.addEventListener("click", function () { box.querySelector("img").src = b.getAttribute("data-src"); box.showModal(); });
+    });
+    box.addEventListener("click", function () { box.close(); });
+  };
+  var showComing = function (e) {
+    var k = CJ.indexOf(e), prev = CJ[(k - 1 + CJ.length) % CJ.length], next = CJ[(k + 1) % CJ.length];
+    var hero = e.cover || e.photo;
+    document.title = e.title + " | " + T.name;
+    var stops = (e.route || "").split(" · ").filter(Boolean);
+    var photos = e.photos || [];
+    jEl.innerHTML =
+      '<header class="jp-hero"' + (hero ? ' style="background-image:linear-gradient(180deg, rgba(14,18,24,0.15) 0%, rgba(14,18,24,0.25) 45%, rgba(14,16,20,0.78) 100%), url(\'' + IMG + hero + '.jpg\')' + (e.photoPos ? ";background-position:" + e.photoPos : "") + '"' : "") + '>' +
+        '<div class="wrap"><span class="kicker">' + T.comingK + "</span><h1>" + e.title + '</h1><p class="lead">' + (e.dates || "") + (e.place ? '<span class="sep">·</span>' + e.place : "") + "</p>" +
+        '<div class="hero-actions"><a class="btn" href="' + contactFor(e.title) + '">' + T.details + "</a></div></div></header>" +
+      '<section class="section"><div class="wrap jp-body">' + paras(e.body || []) +
+        (stops.length ? '<h2 class="jp-route-h">' + T.routeH + '</h2><ul class="pg-stops">' + stops.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : "") +
+      "</div></section>" +
+      (photos.length ? galleryHTML(photos) : "") +
+      '<section class="section quiet-line jp-join"><div class="wrap" style="display:grid;gap:18px;justify-items:center;text-align:center">' +
+        '<span class="mark" aria-hidden="true"></span><h2>' + T.joinH + "</h2><p class=\"jp-join-meta\"><strong>" + e.title + "</strong>" + (e.dates ? "<span>" + e.dates + "</span>" : "") + "</p>" +
+        '<a class="btn" href="' + contactFor(e.title) + '">' + T.details + "</a></div></section>" +
+      (CJ.length > 1 ? '<nav class="wrap jp-nav"><a class="jp-prev" href="journey.html#' + prev.id + '"><small>' + T.prevJ + "</small>" + prev.title + '</a>' +
+        '<a class="jp-all" href="journeys.html">' + T.allJourneys + '</a>' +
+        '<a class="jp-next" href="journey.html#' + next.id + '"><small>' + T.nextJ + "</small>" + next.title + "</a></nav>" : "") +
+      '<dialog class="jp-box" id="jp-box"><button class="jp-x" aria-label="' + T.close + '">×</button><img alt=""></dialog>';
+    wireBox();
+    window.scrollTo(0, 0);
+  };
+  if (jEl && (PJ.length || CJ.length)) {
     var showJ = function () {
       var id = location.hash.replace("#", "");
+      var c = CJ.filter(function (x) { return x.id === id; })[0];
+      if (c || !PJ.length) { showComing(c || CJ[0]); return; }
       var k = 0;
       PJ.forEach(function (x, n) { if (x.id === id) k = n; });
       var j = PJ[k], prev = PJ[(k - 1 + PJ.length) % PJ.length], next = PJ[(k + 1) % PJ.length];
@@ -371,20 +427,46 @@
       var msg = f.parentElement.querySelector(".circle-msg");
       var input = f.querySelector("input");
       if (!input.checkValidity()) { msg.textContent = lang === "he" ? "נא להזין כתובת אימייל תקינה." : "Please enter a valid email address."; return; }
-      msg.textContent = lang === "he" ? "תודה! הצטרפת למעגל." : "Thank you! You've joined the circle.";
-      f.reset();
+      var b = f.querySelector("button"); if (b) b.disabled = true;
+      msg.textContent = lang === "he" ? "שולח…" : "Sending…";
+      sendForm({ email: input.value, "בקשה / request": lang === "he" ? "הצטרפות למעגל (רשימת תפוצה)" : "Join the circle (mailing list)" },
+        lang === "he" ? "הצטרפות למעגל – מהאתר" : "Join the circle – from the website",
+        function (ok) {
+          if (b) b.disabled = false;
+          msg.textContent = ok ? (lang === "he" ? "תודה! הצטרפת למעגל." : "Thank you! You've joined the circle.")
+            : (lang === "he" ? "משהו השתבש. אפשר לכתוב ישירות ל־" + EMAIL : "Something went wrong. You can write directly to " + EMAIL);
+          if (ok) f.reset();
+        });
     });
   });
 
   // ---------- Contact form (to be connected to an email service) ----------
   var form = document.getElementById("contact-form");
   if (form) {
+    var subj = new URLSearchParams(location.search).get("subject");
+    if (subj) {
+      var sf = document.getElementById("f-subject");
+      if (sf) sf.value = subj;
+      setTimeout(function () {
+        form.scrollIntoView({ behavior: "smooth", block: "center" });
+        var first = document.getElementById("f-first"); if (first) first.focus({ preventScroll: true });
+      }, 250);
+    }
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var msg = document.getElementById("form-msg");
       if (!form.checkValidity()) { msg.textContent = T.formError; return; }
-      msg.textContent = T.formThanks;
-      form.reset();
+      var b = form.querySelector('button[type="submit"]'); if (b) b.disabled = true;
+      msg.textContent = lang === "he" ? "שולח…" : "Sending…";
+      var v = function (id) { var el = document.getElementById(id); return el ? el.value : ""; };
+      sendForm({ name: v("f-first") + " " + v("f-last"), email: v("f-email"), "נושא / subject": v("f-subject"), "הודעה / message": v("f-msg") },
+        (lang === "he" ? "פנייה מהאתר: " : "Website message: ") + v("f-subject"),
+        function (ok) {
+          if (b) b.disabled = false;
+          msg.textContent = ok ? T.formThanks
+            : (lang === "he" ? "משהו השתבש בשליחה. אפשר לכתוב ישירות ל־" + EMAIL + " או להתקשר." : "Something went wrong. You can write directly to " + EMAIL + " or call.");
+          if (ok) form.reset();
+        });
     });
   }
 })();

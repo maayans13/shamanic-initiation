@@ -1,5 +1,7 @@
 // Events list. To add an event, copy one block and change the details.
 // date: YYYY-MM-DD (start day). Events after today appear as upcoming; earlier ones move to "past" automatically.
+// id: the address of the journey's own page (journey.html#id).
+// photos: extra photos for the journey's own page gallery, e.g. photos: ["egypt-1", "egypt-2"].
 // type: journey / course / workshop / ceremony / event (sets the label and the filter on the Upcoming activities page).
 // route: the stops, shown on the Upcoming activities page.
 // Optional for full journeys: dates (text shown as is), photo (file name in assets/img without .jpg),
@@ -10,6 +12,7 @@ window.EVENTS = [
   {
     type: "journey",
     title: "מסע למצרים המקודשת",
+    id: "egypt-2027",
     date: "2027-04-08",
     route: "אבו סימבל · פילה · אדפו · קרנק · עמק המלכים · דנדרה · אבידוס · הפירמידות של קהיר · חדש השנה: תל אל־עמרנה",
     dates: "8 – 17 באפריל 2027",
@@ -27,6 +30,7 @@ window.EVENTS = [
   {
     type: "journey",
     title: "מסע להר סיני – ליל סדר על פסגת הקתרינה",
+    id: "sinai-2027",
     date: "2027-04-19",
     route: "המרחב ההררי הגבוה של סיני · ליל סדר על פסגת הקתרינה",
     dates: "19 – 25 באפריל 2027",
@@ -45,6 +49,7 @@ window.EVENTS = [
   {
     type: "journey",
     title: "אל מקורות הגנגה – מסע של פעם בחיים",
+    id: "ganges-2027",
     date: "2027-05-15",
     route: "דלהי · גנגוטרי · הליכה על קרחונים · מעבר קלינדי (5,960 מ׳) · בדרינאת · רישיקש · למיטיבי לכת · עזרה בתיאום טיסות",
     dates: "15 במאי – 4 ביוני 2027",
@@ -62,6 +67,7 @@ window.EVENTS = [
   {
     type: "journey",
     title: "עלייה לרגל להר קאילאש ולרמה הטיבטית",
+    id: "kailash-2027",
     date: "2027-09-28",
     route: "להסה · גיאנצה · שיגאצה · מחנה הבסיס של האוורסט (הצד הטיבטי) · הקפת הר קאילאש · קטמנדו · עזרה בתיאום טיסות",
     dates: "28 בספטמבר – 16 באוקטובר 2027",

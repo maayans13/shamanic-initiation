@@ -3,6 +3,7 @@ window.EVENTS = [
   {
     type: "journey",
     title: "Journey to Sacred Egypt",
+    id: "egypt-2027",
     date: "2027-04-08",
     route: "Abu Simbel · Philae · Edfu · Karnak · Valley of the Kings · Dendera · Abydos · the pyramids of Cairo · new this year: Tell el-Amarna",
     dates: "April 8 – 17, 2027",
@@ -20,6 +21,7 @@ window.EVENTS = [
   {
     type: "journey",
     title: "Mount Sinai: Passover Night on the Summit of Mount Catherine",
+    id: "sinai-2027",
     date: "2027-04-19",
     route: "The high mountains of Sinai · Seder night on the summit of Mount Catherine",
     dates: "April 19 – 25, 2027",
@@ -38,6 +40,7 @@ window.EVENTS = [
   {
     type: "journey",
     title: "To the Sources of the Ganga: A Once-in-a-Lifetime Journey",
+    id: "ganges-2027",
     date: "2027-05-15",
     route: "Delhi · Gangotri · glacier walking · Kalindi Pass (5,960 m) · Badrinath · Rishikesh · for experienced trekkers · help arranging flights",
     dates: "May 15 – June 4, 2027",
@@ -55,6 +58,7 @@ window.EVENTS = [
   {
     type: "journey",
     title: "Pilgrimage to Mount Kailash and the Tibetan Plateau",
+    id: "kailash-2027",
     date: "2027-09-28",
     route: "Lhasa · Gyantse · Shigatse · Everest Base Camp (Tibetan side) · circling Mount Kailash · Kathmandu · help arranging flights",
     dates: "September 28 – October 16, 2027",
