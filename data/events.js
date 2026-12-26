@@ -1,10 +1,12 @@
 // Events list. To add an event, copy one block and change the details.
 // date: YYYY-MM-DD (start day). Events after today appear as upcoming; earlier ones move to "past" automatically.
+// type: journey / course / workshop / ceremony / event (sets the label and the filter on the Upcoming activities page).
 // Optional for full journeys: dates (text shown as is), photo (file name in assets/img without .jpg),
 // cover (photo for the "next journey" band on the front page; uses photo if missing),
 // body (paragraphs; the first is always shown, the rest open with "read more").
 window.EVENTS = [
   {
+    type: "journey",
     title: "מסע למצרים המקודשת",
     date: "2027-04-08",
     dates: "8 – 17 באפריל 2027",
@@ -20,6 +22,7 @@ window.EVENTS = [
     link: "contact.html"
   },
   {
+    type: "journey",
     title: "מסע להר סיני – ליל סדר על פסגת הקתרינה",
     date: "2027-04-19",
     dates: "19 – 25 באפריל 2027",
@@ -35,6 +38,7 @@ window.EVENTS = [
     link: "contact.html"
   },
   {
+    type: "journey",
     title: "אל מקורות הגנגה – מסע של פעם בחיים",
     date: "2027-05-15",
     dates: "15 במאי – 4 ביוני 2027",
@@ -50,6 +54,7 @@ window.EVENTS = [
     link: "contact.html"
   },
   {
+    type: "journey",
     title: "עלייה לרגל להר קאילאש ולרמה הטיבטית",
     date: "2027-09-28",
     dates: "28 בספטמבר – 16 באוקטובר 2027",

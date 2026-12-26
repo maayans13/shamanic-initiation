@@ -5,7 +5,7 @@
   var T = {
     he: {
       nav: [
-        ["initiation.html", "חניכה שמאנית"], ["journeys.html", "מסעות"], ["courses.html", "קורסים"], ["ceremonies.html", "טקסים"],
+        ["initiation.html", "חניכה שמאנית"], ["activities.html", "פעילויות קרובות"], ["journeys.html", "מסעות"], ["courses.html", "קורסים"], ["ceremonies.html", "טקסים"],
         ["about.html", "אודות"], ["gallery.html", "גלריה"], ["shop.html", "חנות"], ["contact.html", "צרו קשר"]
       ],
       more: [["articles.html", "מאמרים"]],
@@ -13,14 +13,14 @@
       fNav: "ניווט", fContact: "יצירת קשר", place: "מושב עופר, או ברחבי העולם", rights: "כל הזכויות שמורות.",
       switchLabel: "EN", switchTitle: "English",
       months: ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"],
-      details: "פרטים והרשמה", pastK: "מסעות שהיו", prevJ: "המסע הקודם", nextJ: "המסע הבא", more2: "להמשך הקריאה", less: "סגירה", emptyEvents: "המסעות והאירועים הבאים יפורסמו כאן בקרוב.",
+      details: "פרטים והרשמה", actAll: "הכל", actTypes: { journey: "מסע", course: "קורס", workshop: "סדנה", ceremony: "טקס", event: "מפגש" }, actTypesPl: { journey: "מסעות", course: "קורסים", workshop: "סדנאות", ceremony: "טקסים", event: "מפגשים" }, pastK: "מסעות שהיו", prevJ: "המסע הקודם", nextJ: "המסע הבא", more2: "להמשך הקריאה", less: "סגירה", emptyEvents: "המסעות והאירועים הבאים יפורסמו כאן בקרוב.",
       emptyLink: "רוצים לשמוע ראשונים? השאירו פרטים", next: "המסע הבא", allJourneys: "לכל המסעות", inMonth: "ב",
       read: "לקריאה", articles: "מאמרים", allArticles: "לכל המאמרים", image: "תמונה",
       formError: "יש למלא שם, שם משפחה, אימייל ונושא.", formThanks: "תודה! הפנייה התקבלה ונחזור אליכם בהקדם."
     },
     en: {
       nav: [
-        ["initiation.html", "Initiation"], ["journeys.html", "Journeys"], ["courses.html", "Courses"], ["ceremonies.html", "Ceremonies"],
+        ["initiation.html", "Initiation"], ["activities.html", "Upcoming"], ["journeys.html", "Journeys"], ["courses.html", "Courses"], ["ceremonies.html", "Ceremonies"],
         ["about.html", "About"], ["gallery.html", "Gallery"], ["shop.html", "Shop"], ["contact.html", "Contact"]
       ],
       more: [["articles.html", "Articles"]],
@@ -28,7 +28,7 @@
       fNav: "Explore", fContact: "Contact", place: "Moshav Ofer, Israel, or anywhere in the world", rights: "All rights reserved.",
       switchLabel: "עב", switchTitle: "עברית",
       months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-      details: "Details and booking", pastK: "Past journeys", prevJ: "Previous journey", nextJ: "Next journey", more2: "Read more", less: "Close", emptyEvents: "Upcoming journeys and events will be announced here soon.",
+      details: "Details and booking", actAll: "All", actTypes: { journey: "Journey", course: "Course", workshop: "Workshop", ceremony: "Ceremony", event: "Gathering" }, actTypesPl: { journey: "Journeys", course: "Courses", workshop: "Workshops", ceremony: "Ceremonies", event: "Gatherings" }, pastK: "Past journeys", prevJ: "Previous journey", nextJ: "Next journey", more2: "Read more", less: "Close", emptyEvents: "Upcoming journeys and events will be announced here soon.",
       emptyLink: "Want to hear first? Leave your details", next: "Next journey", allJourneys: "All journeys", inMonth: "",
       read: "Read", articles: "Articles", allArticles: "All articles", image: "Photo",
       formError: "Please fill in your first name, last name, email and subject.", formThanks: "Thank you! Your message was received and we'll get back to you soon."
@@ -174,6 +174,35 @@
     wsEl.innerHTML = crs.filter(function (c) { return c.type === "workshop"; }).map(function (c) {
       return '<article class="ws-card"><span class="ws-mark" aria-hidden="true"></span><h3>' + c.title + "</h3>" + paras(c.body.slice(0, 1)) + moreBlock(c.body.slice(1)) + "</article>";
     }).join("");
+  }
+  // ---------- Upcoming activities page ----------
+  var actEl = document.getElementById("activities");
+  if (actEl) {
+    var actFilter = document.getElementById("act-filter");
+    var types = [];
+    upcoming.forEach(function (e) { var t = e.type || "event"; if (types.indexOf(t) < 0) types.push(t); });
+    var actRow = function (e) {
+      var dt = parse(e.date), t = e.type || "event";
+      var href = t === "journey" ? "journeys.html" : (e.link || "contact.html");
+      return '<article class="act-row" data-type="' + t + '">' +
+        '<div class="act-date"><span class="d">' + dt.getDate() + '</span><span class="m">' + T.months[dt.getMonth()] + " " + dt.getFullYear() + "</span></div>" +
+        '<div class="act-info"><span class="act-tag">' + (T.actTypes[t] || t) + "</span><h3>" + e.title + "</h3>" +
+        '<p class="act-meta">' + (e.dates ? e.dates : "") + (e.dates && e.place ? '<span class="sep">·</span>' : "") + (e.place || "") + "</p>" +
+        (e.description ? '<p class="act-desc">' + e.description + "</p>" : "") + "</div>" +
+        '<a class="btn btn-ghost" href="' + href + '">' + T.details + "</a></article>";
+    };
+    actEl.innerHTML = upcoming.length ? upcoming.map(actRow).join("")
+      : '<div class="empty-note"><p>' + T.emptyEvents + '</p><a class="link-arrow" href="contact.html">' + T.emptyLink + "</a></div>";
+    if (actFilter && types.length > 1) {
+      actFilter.innerHTML = ['<button class="on" data-t="all">' + T.actAll + "</button>"].concat(types.map(function (t) {
+        return '<button data-t="' + t + '">' + (T.actTypesPl[t] || t) + "</button>";
+      })).join("");
+      actFilter.addEventListener("click", function (ev) {
+        var b = ev.target.closest("button"); if (!b) return;
+        actFilter.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        actEl.querySelectorAll(".act-row").forEach(function (r) { r.hidden = b.dataset.t !== "all" && r.dataset.type !== b.dataset.t; });
+      });
+    }
   }
   var PJ = window.PAST_JOURNEYS || [];
   var pjEl = document.getElementById("journeys-past");

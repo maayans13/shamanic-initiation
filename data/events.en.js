@@ -1,6 +1,7 @@
 // English events list. Keep it in step with events.js (same dates, translated text).
 window.EVENTS = [
   {
+    type: "journey",
     title: "Journey to Sacred Egypt",
     date: "2027-04-08",
     dates: "April 8 – 17, 2027",
@@ -16,6 +17,7 @@ window.EVENTS = [
     link: "contact.html"
   },
   {
+    type: "journey",
     title: "Mount Sinai: Passover Night on the Summit of Mount Catherine",
     date: "2027-04-19",
     dates: "April 19 – 25, 2027",
@@ -31,6 +33,7 @@ window.EVENTS = [
     link: "contact.html"
   },
   {
+    type: "journey",
     title: "To the Sources of the Ganga: A Once-in-a-Lifetime Journey",
     date: "2027-05-15",
     dates: "May 15 – June 4, 2027",
@@ -46,6 +49,7 @@ window.EVENTS = [
     link: "contact.html"
   },
   {
+    type: "journey",
     title: "Pilgrimage to Mount Kailash and the Tibetan Plateau",
     date: "2027-09-28",
     dates: "September 28 – October 16, 2027",
