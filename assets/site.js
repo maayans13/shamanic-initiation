@@ -147,7 +147,7 @@
     var dt = parse(e.date);
     var when = e.dates || (dt.getDate() + " " + T.months[dt.getMonth()] + " " + dt.getFullYear());
     return '<article class="jr-feature' + (i % 2 ? " flip" : "") + '">' +
-      (e.photo ? '<figure class="jr-photo"><img src="' + IMG + e.photo + '.jpg" alt="" loading="lazy"></figure>' : "") +
+      (e.photo ? '<figure class="jr-photo"><img src="' + IMG + e.photo + '.jpg" alt="" loading="lazy"' + (e.photoPos ? ' style="object-position:' + e.photoPos + '"' : "") + '></figure>' : "") +
       '<div class="jr-text"><p class="jr-when">' + when + (e.place ? '<span class="sep">·</span>' + e.place : "") + "</p>" +
       "<h3>" + e.title + "</h3>" + paras(e.body) +
       '<a class="btn btn-ghost" href="' + (e.link || "contact.html") + '">' + T.details + "</a></div></article>";
@@ -158,6 +158,11 @@
     upEl.className = "jr-features";
     upEl.innerHTML = ups.length ? ups.map(journeyFeature).join("")
       : '<div class="empty-note"><p>' + T.emptyEvents + '</p><a class="link-arrow" href="contact.html">' + T.emptyLink + "</a></div>";
+    // wide photos get the full width above their text, uncropped
+    upEl.querySelectorAll(".jr-photo img").forEach(function (im) {
+      var mark = function () { if (im.naturalWidth > im.naturalHeight * 1.15) im.closest(".jr-feature").classList.add("wide"); };
+      if (im.complete && im.naturalWidth) mark(); else im.addEventListener("load", mark);
+    });
     upEl = null;
   }
   // ---------- Courses and workshops ----------

@@ -24,7 +24,8 @@ window.EVENTS = [
     route: "The high mountains of Sinai · Seder night on the summit of Mount Catherine",
     dates: "April 19 – 25, 2027",
     place: "Sinai",
-    photo: "sinai-camels",
+    photo: "sinai-summit-dawn",
+    photoPos: "92% 50%",
     description: "The Seder under the full moon on the summit of Jebel Catherine: an initiation journey into freedom.",
     body: [
       "Since 1995 I have climbed every year to the summit of Jebel Catherine, the highest of the Sinai mountains, to celebrate the Seder night and the festival of freedom. It is part of my service to the Earth, a tradition of meeting the spirit of Moses and the light of the Exodus.",
@@ -41,7 +42,7 @@ window.EVENTS = [
     route: "Delhi · Gangotri · glacier walking · Kalindi Pass (5,960 m) · Badrinath · Rishikesh · for experienced trekkers · help arranging flights",
     dates: "May 15 – June 4, 2027",
     place: "Himalaya, India",
-    photo: "glacier-walk",
+    photo: "shivling-shrine",
     description: "A pilgrimage to the sources of the sacred river, in the heart of the Himalaya.",
     body: [
       "The Ganga, the sacred river of India, carries the wondrous spirit of India: its consciousness, its wisdom and its deep philosophy. It is the source of the spiritual life of the Indian subcontinent, and reaching its sources means reaching the seed of Indian holiness.",
@@ -58,7 +59,7 @@ window.EVENTS = [
     route: "Lhasa · Gyantse · Shigatse · Everest Base Camp (Tibetan side) · circling Mount Kailash · Kathmandu · help arranging flights",
     dates: "September 28 – October 16, 2027",
     place: "Tibet",
-    photo: "buddha-peak",
+    photo: "kailash-north",
     description: "Circling the most sacred mountain in Asia, across the spaces of the Tibetan plateau.",
     body: [
       "Few mountains in the world can rival the deep impression left by Mount Kailash, and none its holiness. Called Kang Rinpoche in Tibetan, \"the jewel of snow\", it is considered the most sacred mountain in Asia and a place of pilgrimage for four spiritual traditions: Hinduism, Buddhism, Jainism and the Tibetan Bon religion.",

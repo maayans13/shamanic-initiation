@@ -3,6 +3,7 @@
 // type: journey / course / workshop / ceremony / event (sets the label and the filter on the Upcoming activities page).
 // route: the stops, shown on the Upcoming activities page.
 // Optional for full journeys: dates (text shown as is), photo (file name in assets/img without .jpg),
+// photoPos (which part of the photo to show beside the text, e.g. "74% 50%"),
 // cover (photo for the "next journey" band on the front page; uses photo if missing),
 // body (paragraphs; the first is always shown, the rest open with "read more").
 window.EVENTS = [
@@ -30,7 +31,8 @@ window.EVENTS = [
     route: "המרחב ההררי הגבוה של סיני · ליל סדר על פסגת הקתרינה",
     dates: "19 – 25 באפריל 2027",
     place: "סיני",
-    photo: "sinai-camels",
+    photo: "sinai-summit-dawn",
+    photoPos: "92% 50%",
     description: "ליל הסדר תחת הירח המלא על פסגת ג׳בל קתרינה – מסע חניכה לחופש ולחירות.",
     body: [
       "מאז שנת 1995 אני עולה מדי שנה אל פסגת ג׳בל קתרינה, הגבוה שבהרי סיני, כדי לחגוג את ליל הסדר ואת חג החופש. זהו חלק מהשירות שלי לכדור הארץ, מסורת של מפגש עם רוחו של משה ועם האור של יציאת מצרים.",
@@ -47,7 +49,7 @@ window.EVENTS = [
     route: "דלהי · גנגוטרי · הליכה על קרחונים · מעבר קלינדי (5,960 מ׳) · בדרינאת · רישיקש · למיטיבי לכת · עזרה בתיאום טיסות",
     dates: "15 במאי – 4 ביוני 2027",
     place: "הימלאיה, הודו",
-    photo: "glacier-walk",
+    photo: "shivling-shrine",
     description: "עלייה לרגל אל מקורות הנהר הקדוש, בלב הרי ההימלאיה.",
     body: [
       "הגנגה, הנהר הקדוש של הודו, נושא בתוכו את רוחה המופלאה של הודו, את תודעתה, חוכמתה והפילוסופיה העמוקה שלה. הוא מקור החיות הרוחנית של תת־היבשת ההודית, ולהגיע אל מקורותיו פירושו להגיע אל הזרע של הקדושה ההודית.",
@@ -64,7 +66,7 @@ window.EVENTS = [
     route: "להסה · גיאנצה · שיגאצה · מחנה הבסיס של האוורסט (הצד הטיבטי) · הקפת הר קאילאש · קטמנדו · עזרה בתיאום טיסות",
     dates: "28 בספטמבר – 16 באוקטובר 2027",
     place: "טיבט",
-    photo: "buddha-peak",
+    photo: "kailash-north",
     description: "הקפת ההר המקודש ביותר באסיה, דרך מרחבי הרמה הטיבטית.",
     body: [
       "מעטים ההרים בעולם המסוגלים להתחרות ברושם העמוק שמותיר הר קאילאש, ואף לא אחד בקדושתו. ההר, הנקרא בטיבטית Kang Rinpoche, ״אבן החן של השלג״, נחשב להר המקודש ביותר באסיה, ומוקד עלייה לרגל לארבע מסורות רוחניות: ההינדואיזם, הבודהיזם, הג׳ייניזם ודת הבון הטיבטית.",
