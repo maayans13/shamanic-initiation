@@ -1359,3 +1359,5 @@ html[dir="ltr"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
   .wa-page .wa-split-abu > .wa-frame img { object-position: 50% 22% !important; }
 }
 @media (min-width: 900px) { .wa-page .wa-split-abu > .wa-frame { justify-self: start; width: 100%; } }
+.wa-page .wa-under-hero .wa-under-guide { margin-top: 14px; }
+.wa-page .wa-under-hero .wa-under-guide::after { display: none; }
