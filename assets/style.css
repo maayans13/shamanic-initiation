@@ -1256,3 +1256,12 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-page h3 { font-size: 1.36rem; }
 .wa-page .wa-pill, .wa-page .btn { font-family: "Alef", "Assistant", Arial, sans-serif; }
 .wa-page .wa-under-hero p { max-width: 900px; }
+/* 30-years band on phones */
+.wa-page .wa-band .wa-big { text-wrap: balance; }
+.wa-page .wa-band p { text-wrap: pretty; }
+@media (max-width: 759px) {
+  .wa-page .wa-band { padding-block: 52px; background-image: linear-gradient(180deg, rgba(20,14,24,0.5), rgba(20,14,24,0.62)), url('img/sinai-sunset-clouds.jpg') !important; background-position: center, 50% 55% !important; background-size: cover !important; }
+  .wa-page .wa-band br { display: none; }
+  .wa-page .wa-band .wa-big { font-size: 1.45rem; line-height: 1.35; margin-bottom: 18px; }
+  .wa-page .wa-band p { font-size: 1.05rem; line-height: 1.75; }
+}
