@@ -1172,3 +1172,14 @@ body[data-page="initiation.html"] .split .prose .kicker { margin-bottom: 14px; }
 .wa-orn-row { gap: 0; }
 .wa-orn-row > .wa-frame { max-width: min(760px, 100% - 2 * clamp(40px, 9vw, 130px)); }
 .wa-camel .wa-orn-row > .wa-frame { max-width: min(720px, 100% - 2 * clamp(40px, 9vw, 130px)); }
+/* diamond next to the photo, line fading out toward the page edge */
+.wa-orn, .wa-orn-row > .wa-orn:last-child { flex-direction: row; }
+.wa-orn::after, .wa-orn-row > .wa-orn:last-child::after { margin: 0; opacity: 1; height: 1px; }
+.wa-orn-row > .wa-orn:first-child::after { order: -1; margin-inline-end: 6px; }
+.wa-orn-row > .wa-orn:last-child::after { margin-inline-start: 6px; }
+.wa-orn-row > .wa-orn:first-child { padding-inline-end: 10px; }
+.wa-orn-row > .wa-orn:last-child { padding-inline-start: 10px; }
+[dir="rtl"] .wa-orn-row > .wa-orn:first-child::after, .wa-orn-row > .wa-orn:last-child::after { background: linear-gradient(to right, transparent, var(--ochre)); }
+[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after, .wa-orn-row > .wa-orn:first-child::after { background: linear-gradient(to left, transparent, var(--ochre)); }
+html[dir="rtl"] .wa-orn-row > .wa-orn:first-child::after { background: linear-gradient(to right, var(--ochre), transparent); }
+html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gradient(to left, var(--ochre), transparent); }
