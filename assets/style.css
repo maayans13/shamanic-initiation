@@ -1275,3 +1275,13 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-page .wa-under-cta::after { content: ""; display: block; width: 7px; height: 7px; background: var(--ochre); transform: rotate(45deg); margin: 26px auto 0; }
 /* Sinai page: headings in David Libre (text stays Alef) */
 .wa-page h1, .wa-page h2, .wa-page h3, .wa-page .wa-subhead, .wa-page .wa-band .wa-big, .wa-page .wa-under-date, .wa-page .wa-amount { font-family: "David Libre", "David", serif; }
+/* full moon + film: first line kept whole, tighter spacing */
+.wa-page .wa-moon .wa-measure { max-width: 960px; }
+.wa-page .wa-moon .wa-lead-p { margin: 0 0 6px; }
+.wa-page .wa-moon .wa-lead-p:first-child { white-space: nowrap; }
+.wa-page .wa-moon .wa-film-cap { margin: 14px 0 16px; }
+@media (max-width: 1000px) { .wa-page .wa-moon .wa-lead-p:first-child { white-space: normal; text-wrap: balance; } }
+/* film: a bit smaller, with the side ornaments */
+.wa-page .wa-video-row { margin: 0 auto; }
+.wa-page .wa-video-row > .wa-video { flex: 0 1 auto; width: 100%; max-width: min(680px, 100% - 2 * clamp(40px, 9vw, 130px)); margin: 0; }
+@media (max-width: 759px) { .wa-page .wa-video-row > .wa-video { max-width: 100%; } }
