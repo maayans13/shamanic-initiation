@@ -1163,3 +1163,12 @@ body[data-page="initiation.html"] .split .prose .kicker { margin-bottom: 14px; }
 .wa-orn-row > .wa-frame { flex: 0 1 auto; width: 100%; margin: 0 !important; }
 .wa-camel .wa-orn-row { margin-bottom: 0; }
 .wa-orn { flex: none; width: clamp(30px, 4.5vw, 58px); aspect-ratio: 1; background: url("img/logo-clay.png") center / contain no-repeat; opacity: 0.75; }
+/* ornament = diamond + thin line running toward the photo (replaces logo emblem) */
+.wa-orn { width: clamp(40px, 9vw, 130px); aspect-ratio: auto; height: 10px; background: none; opacity: 1; position: relative; display: flex; align-items: center; }
+.wa-orn::before { content: ""; width: 9px; height: 9px; background: var(--ochre); transform: rotate(45deg); flex: none; }
+.wa-orn::after { content: ""; flex: 1; height: 1px; background: var(--ochre); opacity: 0.7; margin-inline-start: 6px; }
+.wa-orn-row > .wa-orn:last-child { flex-direction: row-reverse; }
+.wa-orn-row > .wa-orn:last-child::after { margin-inline-start: 0; margin-inline-end: 6px; }
+.wa-orn-row { gap: 0; }
+.wa-orn-row > .wa-frame { max-width: min(760px, 100% - 2 * clamp(40px, 9vw, 130px)); }
+.wa-camel .wa-orn-row > .wa-frame { max-width: min(720px, 100% - 2 * clamp(40px, 9vw, 130px)); }
