@@ -1348,3 +1348,14 @@ html[dir="ltr"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
   .wa-page .wa-split-fit > .wa-frame img { height: 100%; object-fit: cover; }
   .wa-page .wa-split-fit .wa-pause-text p:last-child { margin-bottom: 0; }
 }
+/* Egypt page: tighter spacing */
+.wa-page .wa-band p:last-child { margin-bottom: 0; }
+.wa-page .wa-band { padding-block: clamp(48px, 6vw, 76px); }
+.wa-page .wa-roots { padding-bottom: 12px; }
+.wa-page .wa-practical-after { padding-top: 24px; }
+@media (min-width: 900px) {
+  .wa-page .wa-split-abu { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr); }
+  .wa-page .wa-split-abu > .wa-frame { aspect-ratio: 3 / 4 !important; max-width: 320px; }
+  .wa-page .wa-split-abu > .wa-frame img { object-position: 50% 22% !important; }
+}
+@media (min-width: 900px) { .wa-page .wa-split-abu > .wa-frame { justify-self: start; width: 100%; } }
