@@ -1315,3 +1315,7 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-page .wa-video-row > .wa-orn { width: 110px; }
 .wa-page .wa-video-row > .wa-video { max-width: min(820px, 100% - 2 * 110px); }
 .wa-page .wa-video-row > .wa-orn::before { width: 4px; height: 4px; box-shadow: 0 -6px 0 var(--ochre), 6px 0 0 var(--ochre), 0 6px 0 var(--ochre), -6px 0 0 var(--ochre); }
+/* moon text: tighter lines; more room before the film */
+.wa-page .wa-moon .wa-lead-p { line-height: 1.45; margin: 0 0 4px; }
+.wa-page .wa-moon .wa-film-cap { line-height: 1.45; margin: 10px 0 0; }
+.wa-page .wa-moon .wa-video-row { margin-top: clamp(28px, 4vw, 44px); }
