@@ -1270,3 +1270,6 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 /* Sinai page: all outline buttons, a bit bigger text */
 .wa-page .wa-pill, .wa-page .wa-pill-light { font-size: 1.12rem; padding: 12px 30px; }
 .wa-page .wa-more .wa-pill { font-size: 1rem; padding: 8px 20px; }
+.wa-page .wa-under-hero .wa-under-date + p::after { display: none; }
+.wa-page .wa-under-cta { margin-top: 22px !important; }
+.wa-page .wa-under-cta::after { content: ""; display: block; width: 7px; height: 7px; background: var(--ochre); transform: rotate(45deg); margin: 26px auto 0; }
