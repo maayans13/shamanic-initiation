@@ -1429,3 +1429,22 @@ body[data-page="egypt-2027.html"] .wa-page .wa-under-hero p { font-size: clamp(1
   body[data-page="egypt-2027.html"] .wa-page .wa-under-hero p { font-size: 1.22rem; }
   body[data-page="egypt-2027.html"] .wa-page h3 { font-size: 1.3rem; }
 }
+/* journey pages – phone polish */
+@media (max-width: 759px) {
+  .wa-page .wa-h2-spacer { display: none; }
+  .wa-page .wa-about-photo.wa-square { max-width: 230px; margin-inline: auto; }
+  .wa-page .wa-split-abu > .wa-frame { aspect-ratio: 4 / 5 !important; max-width: 300px; margin-inline: auto; }
+  .wa-page .wa-split-abu > .wa-frame img { object-position: 50% 20% !important; }
+  .wa-page .wa-price-portrait { max-width: 280px; }
+  .wa-page .wa-chapter-mid, .wa-page .wa-chapter-close { padding-block: 20px; }
+  .wa-page .wa-split { gap: 20px; }
+  .wa-page .wa-flank { gap: 6px; }
+  .wa-page .wa-flank .wa-diamond { display: none; }
+  .wa-page .wa-tight { padding-block: 26px; }
+  .wa-page .wa-practical { padding-block: 28px; }
+  .wa-page .wa-practical > div + div { margin-top: 4px; }
+  .wa-page .wa-price-details { gap: 18px; }
+  .wa-page .wa-price .wa-list li::before { content: ""; display: block; width: 5px; height: 5px; margin: 0 auto 6px; background: var(--ochre); transform: rotate(45deg); opacity: 0.7; }
+  .wa-page .wa-price .wa-list { gap: 10px; }
+  .wa-page .wa-itin-head h2 { text-wrap: balance; }
+}
