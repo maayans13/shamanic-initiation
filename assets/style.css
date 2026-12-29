@@ -1388,3 +1388,15 @@ html[dir="ltr"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
   .wa-page .wa-lead-sym p { flex: 0 0 100%; order: 3; }
   .wa-page .wa-sym { height: 46px; } .wa-page .wa-sym-eye { height: 30px; }
 }
+/* Abu Simbel photo: same height as the text, top and bottom lined up */
+@media (min-width: 900px) {
+  .wa-page .wa-split-abu { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); align-items: stretch; gap: clamp(32px, 4.5vw, 64px); }
+  .wa-page .wa-split-abu > .wa-frame { aspect-ratio: auto !important; max-width: none; width: 100%; height: 100%; min-height: 380px; justify-self: stretch; }
+  .wa-page .wa-split-abu > .wa-frame img { height: 100%; object-fit: cover; object-position: 50% 30% !important; }
+  .wa-page .wa-split-abu .wa-pause-text p:last-child { margin-bottom: 0; }
+}
+@media (min-width: 900px) {
+  .wa-page .wa-split-abu > .wa-frame, .wa-page .wa-split-fit > .wa-frame { position: relative; }
+  .wa-page .wa-split-abu > .wa-frame img, .wa-page .wa-split-fit > .wa-frame img { position: absolute; inset: 0; width: 100%; height: 100%; }
+}
+@media (min-width: 900px) { .wa-page .wa-split-abu > .wa-frame img { object-position: 50% 12% !important; } }
