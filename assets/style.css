@@ -1289,3 +1289,15 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-page .wa-closing p { font-size: clamp(1.3rem, 2vw, 1.5rem); }
 .wa-page .wa-closing .wa-pill, .wa-page .wa-closing .wa-pill-light { font-size: 1.25rem; padding: 13px 32px; }
 .wa-page .wa-closing h2 { font-size: clamp(2.2rem, 4.6vw, 3.3rem); }
+/* site footer: every text one step bigger (all pages) */
+.site-footer .footer-title { font-size: clamp(1.95rem, 3.6vw, 2.75rem); }
+.site-footer .footer-name { font-size: 1.1rem; }
+.site-footer .footer-place { font-size: 1.32rem; }
+.site-footer a { font-size: 1.18rem; }
+.site-footer nav a, .site-footer .footer-links a, .site-footer ul a { font-size: 1.12rem; }
+.site-footer h2 { font-size: clamp(2.2rem, 3.6vw, 3.1rem); }
+.site-footer label { font-size: 1.08rem; }
+.site-footer .pill, .site-footer button { font-size: 1.12rem; }
+.site-footer input { font-size: 1.08rem; }
+.site-footer .signup-note { font-size: 1.12rem; }
+.site-footer .footer-bottom { font-size: 0.95rem; }
