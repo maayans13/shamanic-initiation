@@ -1419,3 +1419,13 @@ body[data-page="egypt-2027.html"] .wa-page .wa-under-hero p { font-size: clamp(1
 .wa-page .wa-tomb .wa-orn-row > .wa-frame { max-width: min(980px, 100% - 2 * clamp(40px, 9vw, 130px)); }
 @media (max-width: 759px) { .wa-page .wa-tomb .wa-orn-row > .wa-frame { max-width: 100%; } }
 :lang(en) .wa-page .wa-under-hero .wa-one-line { white-space: normal; text-wrap: balance; }
+/* Egypt page – one type scale (Hebrew + English) */
+body[data-page="egypt-2027.html"] .wa-page h3 { font-size: 1.45rem; }
+body[data-page="egypt-2027.html"] .wa-page .wa-under-hero p { font-size: clamp(1.25rem, 1.8vw, 1.4rem); }
+@media (max-width: 759px) {
+  body[data-page="egypt-2027.html"] .wa-page p, body[data-page="egypt-2027.html"] .wa-page li,
+  body[data-page="egypt-2027.html"] .wa-page .wa-pause-text p, body[data-page="egypt-2027.html"] .wa-page .wa-band p { font-size: 1.18rem; line-height: 1.75; }
+  body[data-page="egypt-2027.html"] .wa-page .wa-lead p, body[data-page="egypt-2027.html"] .wa-page .wa-lead-p, body[data-page="egypt-2027.html"] .wa-page .wa-flank p { font-size: 1.32rem; line-height: 1.6; }
+  body[data-page="egypt-2027.html"] .wa-page .wa-under-hero p { font-size: 1.22rem; }
+  body[data-page="egypt-2027.html"] .wa-page h3 { font-size: 1.3rem; }
+}
