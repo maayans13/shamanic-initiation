@@ -1183,3 +1183,6 @@ body[data-page="initiation.html"] .split .prose .kicker { margin-bottom: 14px; }
 [dir="rtl"] .wa-orn-row > .wa-orn:last-child::after, .wa-orn-row > .wa-orn:first-child::after { background: linear-gradient(to left, transparent, var(--ochre)); }
 html[dir="rtl"] .wa-orn-row > .wa-orn:first-child::after { background: linear-gradient(to right, var(--ochre), transparent); }
 html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gradient(to left, var(--ochre), transparent); }
+.wa-orn::before { width: 6px; height: 6px; }
+.wa-orn-row > .wa-orn:first-child { padding-inline-end: 22px; }
+.wa-orn-row > .wa-orn:last-child { padding-inline-start: 22px; }
