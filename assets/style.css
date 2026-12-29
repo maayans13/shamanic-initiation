@@ -1403,3 +1403,8 @@ html[dir="ltr"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-page .wa-sym { height: clamp(90px, 11vw, 150px); }
 .wa-page .wa-sym-eye { height: clamp(60px, 7.5vw, 100px); }
 @media (max-width: 759px) { .wa-page .wa-sym { height: 70px; } .wa-page .wa-sym-eye { height: 48px; } }
+/* Egypt page: body text one step bigger (headings unchanged) */
+body[data-page="egypt-2027.html"] .wa-page p, body[data-page="egypt-2027.html"] .wa-page li, body[data-page="egypt-2027.html"] .wa-page .wa-pause-text p, body[data-page="egypt-2027.html"] .wa-page .wa-band p { font-size: 1.27rem; line-height: 1.8; }
+body[data-page="egypt-2027.html"] .wa-page .wa-lead p, body[data-page="egypt-2027.html"] .wa-page .wa-lead-p, body[data-page="egypt-2027.html"] .wa-page .wa-flank p { font-size: clamp(1.35rem, 2.1vw, 1.62rem); line-height: 1.65; }
+body[data-page="egypt-2027.html"] .wa-page .wa-under-hero p { font-size: clamp(1.3rem, 2vw, 1.5rem); }
+@media (max-width: 759px) { body[data-page="egypt-2027.html"] .wa-page p, body[data-page="egypt-2027.html"] .wa-page li { font-size: 1.18rem; } }
