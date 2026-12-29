@@ -1482,3 +1482,15 @@ body[data-page="egypt-2027.html"] .wa-page .wa-under-hero .wa-under-guide { font
 .wa-page .wa-practical li { position: relative; padding-inline-start: 30px; }
 .wa-page .wa-practical li::before { content: ""; position: absolute; inset-inline-start: 6px; top: 0.75em; width: 3px; height: 3px; border-radius: 50%; background: transparent;
   box-shadow: 0 -5px 0 var(--ochre), 5px 0 0 var(--ochre), 0 5px 0 var(--ochre), -5px 0 0 var(--ochre); }
+/* payment & cancellation terms as date | text rows */
+.wa-page .wa-terms-rows { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); max-width: 980px; margin: clamp(32px, 5vw, 48px) auto 0; text-align: start; }
+.wa-page .wa-terms-rows h3 { font-family: "David Libre", "David", serif; color: var(--ochre-deep); margin: 0 0 14px; }
+.wa-page .wa-terms-rows .tr { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(169,84,47,0.25); align-items: baseline; }
+.wa-page .wa-terms-rows .tr:last-child { border-bottom: 1px solid rgba(169,84,47,0.25); }
+.wa-page .wa-terms-rows .tr b { font-family: "David Libre", "David", serif; font-weight: 500; color: var(--ochre-deep); font-size: 1.15rem; }
+.wa-page .wa-terms-rows .tr span { color: var(--umber); font-size: 1.15rem; }
+@media (max-width: 759px) {
+  .wa-page .wa-terms-rows { grid-template-columns: 1fr; gap: 28px; }
+  .wa-page .wa-terms-rows .tr { grid-template-columns: 128px 1fr; gap: 12px; }
+  .wa-page .wa-terms-rows .tr b, .wa-page .wa-terms-rows .tr span { font-size: 1.05rem; }
+}
