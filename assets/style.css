@@ -1241,3 +1241,5 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-under-hero p { max-width: 640px; margin: 0 auto; color: var(--umber); }
 .wa-under-hero .wa-under-date + p::after { content: ""; display: block; width: 7px; height: 7px; background: var(--ochre); transform: rotate(45deg); margin: 22px auto 0; }
 .wa-hero .btn { margin-top: 26px; }
+.wa-page .wa-under-hero .wa-under-date { font-size: clamp(1.6rem, 2.8vw, 2.1rem); }
+.wa-page .wa-under-hero p { font-size: clamp(1.2rem, 1.9vw, 1.4rem); line-height: 1.7; max-width: 720px; }
