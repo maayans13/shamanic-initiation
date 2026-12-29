@@ -136,6 +136,8 @@
   function contactFor(title) {
     return "contact.html?subject=" + encodeURIComponent((lang === "he" ? "פרטים והרשמה: " : "Details and booking: ") + title);
   }
+  // the journey's own page: a dedicated page if it has one, otherwise journey.html#id
+  function pageOf(e) { return e.page ? e.page : "journey.html#" + e.id; }
   function parse(d) { var p = d.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var events = (window.EVENTS || []).slice().sort(function (a, b) { return parse(a.date) - parse(b.date); });
@@ -166,7 +168,7 @@
       (e.photo ? '<figure class="jr-photo">' + (e.id ? '<a href="journey.html#' + e.id + '">' : "") + '<img src="' + IMG + e.photo + '.jpg" alt="" loading="lazy"' + (e.photoPos ? ' style="object-position:' + e.photoPos + '"' : "") + '>' + (e.id ? "</a>" : "") + '</figure>' : "") +
       '<div class="jr-text"><p class="jr-when">' + when + (e.place ? '<span class="sep">·</span>' + e.place : "") + "</p>" +
       "<h3>" + (e.id ? '<a class="jr-title-link" href="journey.html#' + e.id + '">' + e.title + "</a>" : e.title) + "</h3>" + paras(e.body) +
-      '<div class="jr-actions"><a class="btn btn-ghost" href="' + (e.id ? "journey.html#" + e.id : (e.link && e.link !== "contact.html" ? e.link : contactFor(e.title))) + '">' + T.details + "</a></div></div></article>";
+      '<div class="jr-actions"><a class="btn btn-ghost" href="' + (e.id ? pageOf(e) : (e.link && e.link !== "contact.html" ? e.link : contactFor(e.title))) + '">' + T.details + "</a></div></div></article>";
   }
   var upEl = document.getElementById("events-upcoming");
   if (upEl && upEl.hasAttribute("data-journeys")) {
@@ -204,7 +206,7 @@
     upcoming.forEach(function (e) { var t = e.type || "event"; if (types.indexOf(t) < 0) types.push(t); });
     var actRow = function (e) {
       var dt = parse(e.date), t = e.type || "event";
-      var href = t === "journey" ? (e.id ? "journey.html#" + e.id : "journeys.html") : (e.link && e.link !== "contact.html" ? e.link : contactFor(e.title));
+      var href = t === "journey" ? (e.id ? pageOf(e) : "journeys.html") : (e.link && e.link !== "contact.html" ? e.link : contactFor(e.title));
       return '<article class="act-row" data-type="' + t + '">' +
         '<div class="act-date"><span class="d">' + dt.getDate() + '</span><span class="m">' + T.months[dt.getMonth()] + " " + dt.getFullYear() + "</span></div>" +
         '<div class="act-info"><span class="act-tag">' + (T.actTypes[t] || t) + "</span><h3>" + e.title + "</h3>" +
@@ -246,7 +248,7 @@
         '<div class="pg-text"><p class="pg-dates">' + (e.dates || "") + "</p><h3>" + e.title + "</h3>" +
         (e.description ? '<p class="pg-lead">' + e.description + "</p>" : "") +
         (stops.length ? '<ul class="pg-stops">' + stops.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : "") +
-        '<div class="pg-actions"><a class="btn" href="' + (e.id ? "journey.html#" + e.id : contactFor(e.title)) + '">' + T.details + "</a></div></div></article>";
+        '<div class="pg-actions"><a class="btn" href="' + (e.id ? pageOf(e) : contactFor(e.title)) + '">' + T.details + "</a></div></div></article>";
     }).join("");
     var pgSoon = document.getElementById("program-workshops");
     if (pgSoon) pgSoon.innerHTML = (window.SOON || []).map(function (w, i) {
@@ -296,9 +298,9 @@
       '<section class="section quiet-line jp-join"><div class="wrap" style="display:grid;gap:18px;justify-items:center;text-align:center">' +
         '<span class="mark" aria-hidden="true"></span><h2>' + T.joinH + "</h2><p class=\"jp-join-meta\"><strong>" + e.title + "</strong>" + (e.dates ? "<span>" + e.dates + "</span>" : "") + "</p>" +
         '<a class="btn" href="' + contactFor(e.title) + '">' + T.details + "</a></div></section>" +
-      (CJ.length > 1 ? '<nav class="wrap jp-nav"><a class="jp-prev" href="journey.html#' + prev.id + '"><small>' + T.prevJ + "</small>" + prev.title + '</a>' +
+      (CJ.length > 1 ? '<nav class="wrap jp-nav"><a class="jp-prev" href="' + pageOf(prev) + '"><small>' + T.prevJ + "</small>" + prev.title + '</a>' +
         '<a class="jp-all" href="journeys.html">' + T.allJourneys + '</a>' +
-        '<a class="jp-next" href="journey.html#' + next.id + '"><small>' + T.nextJ + "</small>" + next.title + "</a></nav>" : "") +
+        '<a class="jp-next" href="' + pageOf(next) + '"><small>' + T.nextJ + "</small>" + next.title + "</a></nav>" : "") +
       '<dialog class="jp-box" id="jp-box"><button class="jp-x" aria-label="' + T.close + '">×</button><img alt=""></dialog>';
     wireBox();
     window.scrollTo(0, 0);

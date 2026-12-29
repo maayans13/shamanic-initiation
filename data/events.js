@@ -1,6 +1,7 @@
 // Events list. To add an event, copy one block and change the details.
 // date: YYYY-MM-DD (start day). Events after today appear as upcoming; earlier ones move to "past" automatically.
 // id: the address of the journey's own page (journey.html#id).
+// page: a dedicated page for the journey instead (e.g. sinai-2027.html).
 // photos: extra photos for the journey's own page gallery, e.g. photos: ["egypt-1", "egypt-2"].
 // type: journey / course / workshop / ceremony / event (sets the label and the filter on the Upcoming activities page).
 // route: the stops, shown on the Upcoming activities page.
@@ -31,6 +32,7 @@ window.EVENTS = [
     type: "journey",
     title: "מסע להר סיני – ליל סדר על פסגת הקתרינה",
     id: "sinai-2027",
+    page: "sinai-2027.html",
     date: "2027-04-19",
     route: "המרחב ההררי הגבוה של סיני · ליל סדר על פסגת הקתרינה",
     dates: "19 – 25 באפריל 2027",

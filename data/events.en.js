@@ -22,6 +22,7 @@ window.EVENTS = [
     type: "journey",
     title: "Mount Sinai: Passover Night on the Summit of Mount Catherine",
     id: "sinai-2027",
+    page: "sinai-2027.html",
     date: "2027-04-19",
     route: "The high mountains of Sinai · Seder night on the summit of Mount Catherine",
     dates: "April 19 – 25, 2027",
