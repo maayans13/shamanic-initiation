@@ -1249,3 +1249,9 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-page .wa-hero::after { background: linear-gradient(180deg, rgba(14,16,20,0.08) 0%, rgba(14,16,20,0.32) 45%, rgba(14,16,20,0.28) 75%, rgba(14,16,20,0.12) 100%); }
 @media (max-width: 759px) { .wa-page .wa-hero > img { object-position: 86% 50% !important; } }
 @media (max-width: 759px) { .wa-page .wa-hero-content { padding-bottom: 42svh; } }
+/* Sinai page: one font = Alef (slightly larger, it runs small) */
+.wa-page { --font-serif: "Alef", "Assistant", Arial, sans-serif; }
+.wa-page p, .wa-page li, .wa-page .wa-pause-text p, .wa-page .wa-closing p, .wa-page .wa-band p { font-size: 1.16rem; }
+.wa-page .wa-lead p, .wa-page .wa-lead-p, .wa-page .wa-flank p, .wa-page .wa-film-cap { font-size: clamp(1.25rem, 2vw, 1.48rem); }
+.wa-page h3 { font-size: 1.36rem; }
+.wa-page .wa-pill, .wa-page .btn { font-family: "Alef", "Assistant", Arial, sans-serif; }
