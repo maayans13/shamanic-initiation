@@ -1449,3 +1449,10 @@ body[data-page="egypt-2027.html"] .wa-page .wa-under-hero p { font-size: clamp(1
   .wa-page .wa-itin-head h2 { text-wrap: balance; }
 }
 .wa-page .wa-cta-small { justify-content: center; margin-top: 10px; gap: 12px; }
+/* phone: ankh above the paragraph, eye below */
+@media (max-width: 759px) {
+  .wa-page .wa-lead-sym { flex-direction: column; flex-wrap: nowrap; gap: 14px; }
+  .wa-page .wa-lead-sym p { order: 0; flex: none; }
+  .wa-page .wa-lead-sym .wa-sym { order: -1; }
+  .wa-page .wa-lead-sym .wa-sym-eye { order: 1; }
+}
