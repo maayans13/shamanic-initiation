@@ -1312,3 +1312,6 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 /* hero headline a bit higher */
 .wa-page .wa-hero-content { padding-bottom: clamp(260px, 40vh, 420px); }
 @media (max-width: 759px) { .wa-page .wa-hero-content { padding-bottom: 50svh; } }
+.wa-page .wa-video-row > .wa-orn { width: 110px; }
+.wa-page .wa-video-row > .wa-video { max-width: min(820px, 100% - 2 * 110px); }
+.wa-page .wa-video-row > .wa-orn::before { width: 4px; height: 4px; box-shadow: 0 -6px 0 var(--ochre), 6px 0 0 var(--ochre), 0 6px 0 var(--ochre), -6px 0 0 var(--ochre); }
