@@ -1361,3 +1361,11 @@ html[dir="ltr"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 @media (min-width: 900px) { .wa-page .wa-split-abu > .wa-frame { justify-self: start; width: 100%; } }
 .wa-page .wa-under-hero .wa-under-guide { margin-top: 14px; }
 .wa-page .wa-under-hero .wa-under-guide::after { display: none; }
+/* Egypt page: tighter opening between the photo and About */
+.wa-page .wa-under-hero { padding-top: clamp(24px, 3vw, 34px); }
+.wa-page .wa-under-hero .wa-under-date { margin-bottom: 4px; }
+.wa-page .wa-under-hero .wa-under-guide { margin-top: 8px; }
+.wa-page .wa-under-cta { margin-top: 16px !important; }
+.wa-page .wa-under-cta::after { margin-top: 20px; }
+.wa-page .wa-lead-sec { padding-block: 22px 8px; }
+.wa-page .wa-about-sec { padding-top: 28px; }
