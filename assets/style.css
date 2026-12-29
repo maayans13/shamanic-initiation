@@ -1374,3 +1374,4 @@ html[dir="ltr"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
   .wa-page .wa-band-nut { min-height: min(56.3vw, 760px); display: flex; align-items: center; background-size: cover; }
   .wa-page .wa-band-nut > .wrap { width: 100%; }
 }
+.wa-page .wa-band-logo { display: block; width: clamp(54px, 6vw, 76px); aspect-ratio: 1; margin: 0 auto clamp(18px, 2.5vw, 28px); background: url("img/logo-light.png") center / contain no-repeat; opacity: 0.9; filter: drop-shadow(0 1px 8px rgba(0,0,0,0.4)); }
