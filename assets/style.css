@@ -1369,3 +1369,8 @@ html[dir="ltr"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-page .wa-under-cta::after { margin-top: 20px; }
 .wa-page .wa-lead-sec { padding-block: 22px 8px; }
 .wa-page .wa-about-sec { padding-top: 28px; }
+/* Nut relief band: show more of the photo */
+@media (min-width: 760px) {
+  .wa-page .wa-band-nut { min-height: min(56.3vw, 760px); display: flex; align-items: center; background-size: cover; }
+  .wa-page .wa-band-nut > .wrap { width: 100%; }
+}
