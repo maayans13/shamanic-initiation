@@ -1377,3 +1377,14 @@ html[dir="ltr"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-page .wa-band-logo { display: block; width: clamp(54px, 6vw, 76px); aspect-ratio: 1; margin: 0 auto clamp(18px, 2.5vw, 28px); background: url("img/logo-light.png") center / contain no-repeat; opacity: 0.9; filter: drop-shadow(0 1px 8px rgba(0,0,0,0.4)); }
 .wa-page .wa-under-hero .wa-one-line { max-width: 1000px; }
 @media (min-width: 1000px) { .wa-page .wa-under-hero .wa-one-line { white-space: nowrap; } }
+/* Egypt lead: ankh and eye of Horus on each side */
+.wa-page .wa-lead-sym { display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); max-width: 1160px; }
+.wa-page .wa-lead-sym p { flex: 1; }
+.wa-page .wa-sym { flex: none; height: clamp(70px, 9vw, 120px); width: auto; }
+.wa-page .wa-sym-eye { height: clamp(46px, 6vw, 80px); }
+@media (max-width: 759px) { .wa-page .wa-sym { height: 52px; } .wa-page .wa-sym-eye { height: 34px; } .wa-page .wa-lead-sym { gap: 10px; } }
+@media (max-width: 759px) {
+  .wa-page .wa-lead-sym { flex-wrap: wrap; justify-content: center; gap: 8px 28px; }
+  .wa-page .wa-lead-sym p { flex: 0 0 100%; order: 3; }
+  .wa-page .wa-sym { height: 46px; } .wa-page .wa-sym-eye { height: 30px; }
+}
