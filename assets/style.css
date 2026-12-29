@@ -1156,3 +1156,5 @@ body[data-page="initiation.html"] .split .prose .kicker { margin-bottom: 14px; }
 .wa-camel .wa-frame img { object-position: 50% 50%; }
 /* Sinai page: one font (Frank Ruhl Libre) */
 .wa-page, .wa-page h1, .wa-page h2, .wa-page h3, .wa-page p, .wa-page li, .wa-page a, .wa-page span, .wa-page small, .wa-page strong, .wa-page div { font-family: var(--font-serif); font-style: normal; }
+.wa-circle { aspect-ratio: 800 / 995 !important; max-width: 420px; margin-inline: auto; }
+.wa-circle img { object-position: 50% 50%; }
