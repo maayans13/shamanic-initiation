@@ -1216,3 +1216,19 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
   .wa-itin-line .day:has(.day-img-tall) .day-body,
   .wa-itin-line .day:has(.day-img-tall) ~ .day .day-body { padding-inline-end: 250px; }
 }
+/* day 1 photo back to the earlier side-by-side layout (only the tall photo floats) */
+@media (min-width: 900px) {
+  .wa-itin-line .day-body:has(.day-img:not(.day-img-tall)) { display: grid; position: static; }
+  .wa-itin-line .day-body > .day-img:not(.day-img-tall) { position: static; width: 100%; margin-top: 8px; }
+  .wa-itin-line .day:has(.day-img:not(.day-img-tall)) .day-body,
+  .wa-itin-line .day:has(.day-img:not(.day-img-tall)) + .day .day-body { padding-inline-end: 0; }
+}
+/* Sinai page – phone */
+@media (max-width: 759px) {
+  .wa-orn-row .wa-orn { display: none; }
+  .wa-orn-row > .wa-frame, .wa-camel .wa-orn-row > .wa-frame { max-width: 100%; }
+  .day-img.day-img-tall { max-width: 62%; }
+  .wa-flank { gap: 10px; }
+  .wa-page .wa-hero-meta { font-size: 0.95rem; }
+  .wa-circle { max-width: 100%; }
+}
