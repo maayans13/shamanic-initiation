@@ -1319,3 +1319,5 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-page .wa-moon .wa-lead-p { line-height: 1.45; margin: 0 0 4px; }
 .wa-page .wa-moon .wa-film-cap { line-height: 1.45; margin: 10px 0 0; }
 .wa-page .wa-moon .wa-video-row { margin-top: clamp(28px, 4vw, 44px); }
+/* lead paragraph in the headings font */
+.wa-page .wa-lead p { font-family: "David Libre", "David", serif; font-size: clamp(1.35rem, 2.2vw, 1.65rem); line-height: 1.6; }
