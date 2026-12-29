@@ -1461,3 +1461,7 @@ body[data-page="egypt-2027.html"] .wa-page .wa-under-hero p { font-size: clamp(1
   body[data-page="egypt-2027.html"] .wa-page .wa-hero { min-height: 0 !important; height: 62svh !important; }
   body[data-page="egypt-2027.html"] .wa-page .wa-hero > img { object-position: 75% 55% !important; }
 }
+.wa-page .wa-practical-cta { text-align: center; }
+.wa-page .wa-practical-cta { grid-column: 1 / -1; margin: -34px 0 0 !important; }
+@media (max-width: 759px) { .wa-page .wa-practical-cta { margin-top: 0 !important; } }
+body[data-page="egypt-2027.html"] .wa-page .wa-under-hero .wa-under-guide { font-size: clamp(1.45rem, 2.3vw, 1.75rem); }
