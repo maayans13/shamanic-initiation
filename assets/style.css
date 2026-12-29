@@ -1321,3 +1321,8 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-page .wa-moon .wa-video-row { margin-top: clamp(28px, 4vw, 44px); }
 /* lead paragraph in the headings font */
 .wa-page .wa-lead p { font-family: "David Libre", "David", serif; font-size: clamp(1.35rem, 2.2vw, 1.65rem); line-height: 1.6; }
+/* ornaments: mirrored fade on English (left-to-right) pages */
+html[dir="ltr"] .wa-orn-row > .wa-orn:first-child::after { background: linear-gradient(to left, var(--ochre), transparent); }
+html[dir="ltr"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gradient(to right, var(--ochre), transparent); }
+:lang(en) .wa-page .wa-amount span { margin-inline-end: 2px; }
+:lang(en) .wa-page .wa-moon .wa-lead-p:first-child { white-space: normal; text-wrap: balance; }
