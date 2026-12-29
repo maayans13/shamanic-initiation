@@ -1265,3 +1265,5 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
   .wa-page .wa-band .wa-big { font-size: 1.45rem; line-height: 1.35; margin-bottom: 18px; }
   .wa-page .wa-band p { font-size: 1.05rem; line-height: 1.75; }
 }
+/* Sinai page: headings in Frank Ruhl Libre (like the top bar), text in Alef */
+.wa-page h1, .wa-page h2, .wa-page h3, .wa-page .wa-subhead, .wa-page .wa-band .wa-big, .wa-page .wa-under-date, .wa-page .wa-amount { font-family: "Frank Ruhl Libre", "David", serif; }
