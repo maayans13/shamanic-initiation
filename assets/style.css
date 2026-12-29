@@ -1273,3 +1273,5 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-page .wa-under-hero .wa-under-date + p::after { display: none; }
 .wa-page .wa-under-cta { margin-top: 22px !important; }
 .wa-page .wa-under-cta::after { content: ""; display: block; width: 7px; height: 7px; background: var(--ochre); transform: rotate(45deg); margin: 26px auto 0; }
+/* Sinai page: headings in David Libre (text stays Alef) */
+.wa-page h1, .wa-page h2, .wa-page h3, .wa-page .wa-subhead, .wa-page .wa-band .wa-big, .wa-page .wa-under-date, .wa-page .wa-amount { font-family: "David Libre", "David", serif; }
