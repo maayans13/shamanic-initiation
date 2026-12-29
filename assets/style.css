@@ -1456,3 +1456,8 @@ body[data-page="egypt-2027.html"] .wa-page .wa-under-hero p { font-size: clamp(1
   .wa-page .wa-lead-sym .wa-sym { order: -1; }
   .wa-page .wa-lead-sym .wa-sym-eye { order: 1; }
 }
+/* Egypt hero on phones: shorter, centred on the Sphinx and the big pyramid */
+@media (max-width: 759px) {
+  body[data-page="egypt-2027.html"] .wa-page .wa-hero { min-height: 0 !important; height: 62svh !important; }
+  body[data-page="egypt-2027.html"] .wa-page .wa-hero > img { object-position: 75% 55% !important; }
+}
