@@ -35,7 +35,7 @@
     }
   }[lang];
 
-  var PHONE = "054-667-8998";
+  var PHONE = "+972546678998";
   var PHONE_INTL = "+972 54-667-8998";
   var EMAIL = "shamanic.initiation@gmail.com";
   // Forms are sent by email through FormSubmit (formsubmit.co) to this address.
@@ -95,7 +95,7 @@
   var footer = document.getElementById("site-footer");
   if (footer) {
     footer.className = "site-footer photo-footer";
-    var phone = lang === "he" ? PHONE : PHONE_INTL;
+    var phone = PHONE;
     var F = lang === "he"
       ? { join: "הצטרפו למעגל", email: "אימייל", btn: "הצטרפות לקהילה", note: "היו הראשונים לשמוע על מסעות חדשים, תאריכים קרובים ועוד.", place: "מושב עופר · ובכל רחבי העולם" }
       : { join: "Join the circle", email: "Email", btn: "Join the community", note: "Be the first to hear about new journeys, upcoming dates and more.", place: "Moshav Ofer, Israel · and around the world" };
