@@ -1301,3 +1301,11 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .site-footer input { font-size: 1.08rem; }
 .site-footer .signup-note { font-size: 1.12rem; }
 .site-footer .footer-bottom { font-size: 0.95rem; }
+/* film: a bit bigger; side ornament = diamond of 4 dots */
+.wa-page .wa-video-row > .wa-video { max-width: min(820px, 100% - 2 * 70px); }
+.wa-page .wa-video-row { gap: 0; }
+.wa-page .wa-video-row > .wa-orn { width: 70px; height: 22px; padding: 0 !important; justify-content: center; position: relative; }
+.wa-page .wa-video-row > .wa-orn::after { display: none; }
+.wa-page .wa-video-row > .wa-orn::before { width: 5px; height: 5px; border-radius: 50%; transform: none; background: transparent;
+  box-shadow: 0 -8px 0 var(--ochre), 8px 0 0 var(--ochre), 0 8px 0 var(--ochre), -8px 0 0 var(--ochre); }
+@media (max-width: 759px) { .wa-page .wa-video-row > .wa-video { max-width: 100%; } }
