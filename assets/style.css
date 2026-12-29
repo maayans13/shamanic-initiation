@@ -1341,3 +1341,10 @@ html[dir="ltr"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-page .wa-price-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .wa-page .wa-split > .wa-frame[style*="aspect-ratio"] { width: 100%; }
 .wa-page .wa-lead-wide { max-width: 980px; }
+/* photo a bit bigger, top and bottom lined up with the text */
+@media (min-width: 900px) {
+  .wa-page .wa-split-fit { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: stretch; gap: clamp(32px, 4.5vw, 64px); }
+  .wa-page .wa-split-fit > .wa-frame { aspect-ratio: auto !important; height: 100%; min-height: 340px; }
+  .wa-page .wa-split-fit > .wa-frame img { height: 100%; object-fit: cover; }
+  .wa-page .wa-split-fit .wa-pause-text p:last-child { margin-bottom: 0; }
+}
