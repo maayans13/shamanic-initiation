@@ -4,6 +4,7 @@ window.EVENTS = [
     type: "journey",
     title: "Journey to Sacred Egypt",
     id: "egypt-2027",
+    page: "egypt-2027.html",
     date: "2027-04-08",
     route: "Abu Simbel · Philae · Edfu · Karnak · Valley of the Kings · Dendera · Abydos · the pyramids of Cairo · new this year: Tell el-Amarna",
     dates: "April 8 – 17, 2027",

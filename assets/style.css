@@ -1260,7 +1260,8 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-page .wa-band .wa-big { text-wrap: balance; }
 .wa-page .wa-band p { text-wrap: pretty; }
 @media (max-width: 759px) {
-  .wa-page .wa-band { padding-block: 52px; background-image: linear-gradient(180deg, rgba(20,14,24,0.5), rgba(20,14,24,0.62)), url('img/sinai-sunset-clouds.jpg') !important; background-position: center, 50% 55% !important; background-size: cover !important; }
+  .wa-page .wa-band { padding-block: 52px; background-size: cover !important; }
+  .wa-page .wa-band-sinai { background-image: linear-gradient(180deg, rgba(20,14,24,0.5), rgba(20,14,24,0.62)), url('img/sinai-sunset-clouds.jpg') !important; background-position: center, 50% 55% !important; }
   .wa-page .wa-band br { display: none; }
   .wa-page .wa-band .wa-big { font-size: 1.45rem; line-height: 1.35; margin-bottom: 18px; }
   .wa-page .wa-band p { font-size: 1.05rem; line-height: 1.75; }
@@ -1326,3 +1327,16 @@ html[dir="ltr"] .wa-orn-row > .wa-orn:first-child::after { background: linear-gr
 html[dir="ltr"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gradient(to right, var(--ochre), transparent); }
 :lang(en) .wa-page .wa-amount span { margin-inline-end: 2px; }
 :lang(en) .wa-page .wa-moon .wa-lead-p:first-child { white-space: normal; text-wrap: balance; }
+/* journey pages: photo placeholders, notice, lists */
+.wa-ph { background: repeating-linear-gradient(45deg, #e8dcc6, #e8dcc6 12px, #efe5d2 12px, #efe5d2 24px); border: 1px dashed var(--ochre); display: grid; place-items: center; box-shadow: none; }
+.wa-ph span { font: 600 1.1rem Arial, sans-serif; color: var(--ochre-deep); background: rgba(255,255,255,0.7); padding: 6px 14px; border-radius: 999px; }
+.wa-band-ph { background: #3d2c22; }
+.wa-notice-wrap { padding-top: clamp(18px, 3vw, 28px); }
+.wa-notice { max-width: 760px; margin: 0 auto; text-align: center; border: 1px solid var(--ochre); border-radius: 3px; padding: 14px 22px; color: var(--umber); background: rgba(255,255,255,0.35); line-height: 1.7; }
+.wa-page .wa-per { margin: -4px 0 0; color: var(--umber); }
+.wa-page .wa-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; line-height: 1.7; color: var(--umber); }
+.wa-page .wa-price-image .wa-ph { max-width: 820px; margin-inline: auto; }
+.wa-page .wa-tall { max-width: 360px; margin-inline: auto; }
+.wa-page .wa-price-portrait { aspect-ratio: 1536 / 1673 !important; max-width: 460px; margin-inline: auto; }
+.wa-page .wa-price-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wa-page .wa-split > .wa-frame[style*="aspect-ratio"] { width: 100%; }
