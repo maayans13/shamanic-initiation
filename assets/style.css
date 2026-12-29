@@ -1205,3 +1205,14 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
   .day-body:has(.day-img-tall) { grid-template-columns: minmax(0, 1fr) minmax(0, 30%); }
 }
 @media (min-width: 760px) { .day-body:has(.day-img-tall) { grid-template-columns: minmax(0, 1fr) 210px; } }
+/* itinerary: photos float beside the days without stretching them */
+@media (min-width: 900px) {
+  .wa-itin-line .day-body:has(.day-img) { display: block; position: relative; }
+  .wa-itin-line .day-body > .day-img { position: absolute; top: 8px; inset-inline-end: 0; margin: 0; z-index: 1; }
+  .wa-itin-line .day-body > .day-img:not(.day-img-tall) { width: 360px; }
+  .wa-itin-line .day-body > .day-img.day-img-tall { width: 210px; }
+  .wa-itin-line .day:has(.day-img:not(.day-img-tall)) .day-body,
+  .wa-itin-line .day:has(.day-img:not(.day-img-tall)) + .day .day-body { padding-inline-end: 400px; }
+  .wa-itin-line .day:has(.day-img-tall) .day-body,
+  .wa-itin-line .day:has(.day-img-tall) ~ .day .day-body { padding-inline-end: 250px; }
+}
