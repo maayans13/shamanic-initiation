@@ -1285,3 +1285,7 @@ html[dir="rtl"] .wa-orn-row > .wa-orn:last-child::after { background: linear-gra
 .wa-page .wa-video-row { margin: 0 auto; }
 .wa-page .wa-video-row > .wa-video { flex: 0 1 auto; width: 100%; max-width: min(680px, 100% - 2 * clamp(40px, 9vw, 130px)); margin: 0; }
 @media (max-width: 759px) { .wa-page .wa-video-row > .wa-video { max-width: 100%; } }
+/* closing band: everything one step bigger */
+.wa-page .wa-closing p { font-size: clamp(1.3rem, 2vw, 1.5rem); }
+.wa-page .wa-closing .wa-pill, .wa-page .wa-closing .wa-pill-light { font-size: 1.25rem; padding: 13px 32px; }
+.wa-page .wa-closing h2 { font-size: clamp(2.2rem, 4.6vw, 3.3rem); }
