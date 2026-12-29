@@ -1465,3 +1465,8 @@ body[data-page="egypt-2027.html"] .wa-page .wa-under-hero p { font-size: clamp(1
 .wa-page .wa-practical-cta { grid-column: 1 / -1; margin: -34px 0 0 !important; }
 @media (max-width: 759px) { .wa-page .wa-practical-cta { margin-top: 0 !important; } }
 body[data-page="egypt-2027.html"] .wa-page .wa-under-hero .wa-under-guide { font-size: clamp(1.45rem, 2.3vw, 1.75rem); }
+/* journey pages – phone: every button centred */
+@media (max-width: 759px) {
+  .wa-page p:has(> .wa-pill), .wa-page p:has(> .wa-pill-light), .wa-page p:has(> .btn) { text-align: center; }
+  .wa-page .wa-cta-row { justify-content: center; }
+}
