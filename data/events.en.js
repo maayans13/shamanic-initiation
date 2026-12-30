@@ -2,7 +2,7 @@
 window.EVENTS = [
   {
     type: "journey",
-    title: "Journey to Sacred Egypt",
+    title: "An initiation journey to sacred Egypt",
     id: "egypt-2027",
     page: "egypt-2027.html",
     date: "2027-04-08",
