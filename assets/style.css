@@ -1510,3 +1510,15 @@ body[data-page="sinai-2027.html"] .wa-page .wa-terms-rows .tr { grid-template-co
 @media (max-width: 759px) { .brand-logo { width: 36px; height: 36px; } .brand { gap: 8px; } }
 .brand-logo { width: 56px; height: 56px; }
 @media (max-width: 759px) { .brand-logo { width: 44px; height: 44px; } }
+/* home slideshow – phone framing per photo */
+@media (max-width: 759px) {
+  .hero img.hp-camp { object-position: 38% 50%; }
+  .hero img.hp-prayer { object-position: 21% 50%; }
+  .hero img.hp-walker { object-position: 23% 60%; }
+  .hero img.hp-meditation { object-position: 76% 55%; }
+  .hero img.hp-dawn { object-position: 55% 50%; }
+}
+/* meditation slide: title moves to the empty side so it doesn't cover the meditator (Hebrew, computer only; in English the text is already on the other side) */
+@media (min-width: 760px) {
+  html[dir="rtl"] .hero:has(.slide.active img.hp-meditation) .hero-inner { justify-items: end; }
+}
