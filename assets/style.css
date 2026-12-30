@@ -1586,3 +1586,7 @@ body[data-page="sinai-2027.html"] .wa-page .wa-terms-rows .tr { grid-template-co
 #next-event { transition: opacity .38s ease, transform .38s ease; }
 #next-event.is-fading { opacity: 0; transform: translateY(8px); }
 #next-event:not(.is-fading) { transition: opacity .6s ease .1s, transform .6s ease .1s; }
+/* next journey: "all journeys" as a light outline button on the dark band */
+.next-actions .link-arrow { color: #F7F2E7; border: 1px solid rgba(247, 242, 231, .6); border-radius: 999px; padding: 10px 22px; text-decoration: none; background: transparent; transition: background .2s, border-color .2s; }
+.next-actions .link-arrow:hover { background: rgba(247, 242, 231, .12); border-color: #F7F2E7; }
+.next-actions .link-arrow::after { display: none; }
