@@ -1459,9 +1459,6 @@ body[data-page="egypt-2027.html"] .wa-page .wa-under-hero p { font-size: clamp(1
 /* Egypt hero on phones: shorter, centred on the Sphinx and the big pyramid */
 @media (max-width: 759px) {
   body[data-page="egypt-2027.html"] .wa-page .wa-hero { min-height: 0 !important; height: 62svh !important; }
-  /* short hero: title sits in the sky, below the menu bar, never clipped */
-  body[data-page="egypt-2027.html"] .wa-page .wa-hero { align-items: flex-start; }
-  body[data-page="egypt-2027.html"] .wa-page .wa-hero-content { padding: 28px 0 0; }
   body[data-page="egypt-2027.html"] .wa-page .wa-hero > img { object-position: 75% 55% !important; }
 }
 .wa-page .wa-practical-cta { text-align: center; }
@@ -1506,3 +1503,10 @@ body[data-page="egypt-2027.html"] .wa-page .wa-under-hero .wa-under-guide { font
 .wa-page .wa-terms-rows .tr { grid-template-columns: minmax(160px, auto) 1fr; }
 body[data-page="sinai-2027.html"] .wa-page .wa-terms-rows .tr { grid-template-columns: 210px 1fr; }
 @media (max-width: 759px) { body[data-page="sinai-2027.html"] .wa-page .wa-terms-rows .tr { grid-template-columns: 140px 1fr; } }
+/* header: logo beside the site name */
+.brand { flex-direction: row; align-items: center; gap: 10px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; gap: 2px; }
+.brand-logo { width: 44px; height: 44px; object-fit: contain; flex: none; }
+@media (max-width: 759px) { .brand-logo { width: 36px; height: 36px; } .brand { gap: 8px; } }
+.brand-logo { width: 56px; height: 56px; }
+@media (max-width: 759px) { .brand-logo { width: 44px; height: 44px; } }

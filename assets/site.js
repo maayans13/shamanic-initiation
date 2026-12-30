@@ -64,7 +64,7 @@
     header.className = "site-header";
     header.innerHTML =
       '<div class="wrap">' +
-      '<a class="brand" href="index.html"><span class="brand-name">' + T.sub + '</span><span class="brand-sub">' + T.name + "</span></a>" +
+      '<a class="brand" href="index.html"><img class="brand-logo" src="' + (lang === "en" ? "../" : "") + 'assets/img/logo-clay.png" alt="" aria-hidden="true"><span class="brand-text"><span class="brand-name">' + T.sub + '</span><span class="brand-sub">' + T.name + "</span></span></a>" +
       '<nav class="nav" id="main-nav" aria-label="' + T.navLabel + '">' +
       T.nav.map(function (n) {
         return '<a href="' + n[0] + '"' + (n[0] === "contact.html" ? ' class="nav-cta"' : "") + (n[0] === page || (page === "journey.html" && n[0] === "journeys.html") ? ' aria-current="page"' : "") + ">" + n[1] + "</a>";
