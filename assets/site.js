@@ -128,8 +128,41 @@
           '<p class="form-msg circle-msg" role="status"></p>' +
         "</div>" +
       "</div>" +
-      '<div class="wrap footer-bottom">© ' + new Date().getFullYear() + " " + T.name + ". " + T.rights + "</div>";
+      '<div class="wrap footer-bottom"><span>© ' + new Date().getFullYear() + " " + T.name + ". " + T.rights + "</span>" + moonHTML() + "</div>";
   }
+
+  // ---------- Today's moon (computed from the date, no outside service) ----------
+  function moonHTML() {
+    var syn = 29.530588853;
+    var age = ((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % syn;
+    if (age < 0) age += syn;
+    var f = age / syn; // 0 new, .5 full
+    var names = lang === "en"
+      ? ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"]
+      : ["מולד הירח", "סהר מתמלא", "רבע ראשון", "ירח מתמלא", "ירח מלא", "ירח מתמעט", "רבע אחרון", "סהר מתמעט"];
+    var idx = Math.floor(f * 8 + 0.5) % 8;
+    // lit part drawn as two arcs: outer edge + terminator ellipse
+    var r = 9, k = Math.cos(2 * Math.PI * f), wax = f < 0.5;
+    var rx = Math.abs(k) * r, sweepOuter = wax ? 1 : 0;
+    var sweepTerm = (k > 0) === wax ? 0 : 1;
+    var path = idx === 0 ? "" : '<path d="M10 1 A' + r + " " + r + " 0 0 " + sweepOuter + " 10 19 A" + rx.toFixed(2) + " " + r + " 0 0 " + sweepTerm + ' 10 1 Z" fill="currentColor"/>';
+    var svg = '<svg class="moon-ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="0.8" opacity=".7"/>' + path + "</svg>";
+    return '<span class="footer-moon">' + svg + '<span class="moon-label">' + (lang === "en" ? "Today's moon" : "הירח היום") + ':</span> <span class="moon-name">' + names[idx] + "</span></span>";
+  }
+
+  // ---------- Words that light up when the line comes into view ----------
+  (function () {
+    var lines = document.querySelectorAll(".glow-line");
+    if (!lines.length) return;
+    lines.forEach(function (p) {
+      p.querySelectorAll(".gw").forEach(function (w, i) { w.style.transitionDelay = (0.35 + i * 0.45) + "s"; });
+    });
+    if (!("IntersectionObserver" in window)) { lines.forEach(function (p) { p.classList.add("lit"); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("lit"); io.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    lines.forEach(function (p) { io.observe(p); });
+  })();
 
   // ---------- Events ----------
   // link to the contact page that fills in the subject
@@ -349,20 +382,58 @@
 
   var nextEl = document.getElementById("next-event");
   if (nextEl) {
-    var n = upcoming[0];
-    if (n) {
+    var journeysAhead = upcoming.filter(function (e) { return e.type === "journey"; });
+    if (!journeysAhead.length) journeysAhead = upcoming.slice(0, 1);
+    var bandImg = document.querySelector("#next-band .ph img");
+    var ni = 0;
+    var showNext = function (i, animate) {
+      ni = (i + journeysAhead.length) % journeysAhead.length;
+      var n = journeysAhead[ni];
       var nd = parse(n.date);
       var when = lang === "he"
         ? nd.getDate() + " " + T.inMonth + T.months[nd.getMonth()] + " " + nd.getFullYear()
         : T.months[nd.getMonth()] + " " + nd.getDate() + ", " + nd.getFullYear();
       var cover = n.cover || n.photo;
-      var bandImg = document.querySelector("#next-band .ph img");
-      if (cover && bandImg) { bandImg.src = IMG + cover + ".jpg"; bandImg.alt = n.title; }
-      nextEl.innerHTML =
-        '<span class="kicker">' + T.next + "</span><h2>" + n.title + "</h2>" +
-        '<p class="feature-meta">' + when + " · " + n.place + "</p>" +
-        "<p>" + (n.description || "") + "</p>" +
-        '<a class="btn" href="journeys.html">' + T.allJourneys + "</a>";
+      var kick = ni === 0 ? T.next : (lang === "he" ? "מסעות נוספים בקרוב" : "Also coming up");
+      var nav = journeysAhead.length > 1
+        ? '<div class="next-nav">' +
+            '<button type="button" class="next-arrow" data-dir="-1" aria-label="' + (lang === "he" ? "למסע הקודם" : "Previous journey") + '">' + (lang === "he" ? "→" : "←") + "</button>" +
+            '<span class="next-dots">' + journeysAhead.map(function (_, k) { return '<button type="button" class="next-dot' + (k === ni ? " on" : "") + '" data-i="' + k + '" aria-label="' + (k + 1) + '"></button>'; }).join("") + "</span>" +
+            '<button type="button" class="next-arrow" data-dir="1" aria-label="' + (lang === "he" ? "למסע הבא" : "Next journey") + '">' + (lang === "he" ? "←" : "→") + "</button>" +
+          "</div>"
+        : "";
+      var render = function () {
+        if (cover && bandImg) {
+          if (animate) {
+            // crossfade: new photo fades in on top of the old one
+            var ph = bandImg.parentNode, layer = bandImg.cloneNode();
+            layer.src = IMG + cover + ".jpg"; layer.alt = n.title; layer.className = "next-layer";
+            ph.appendChild(layer);
+            var go = function () { requestAnimationFrame(function () { layer.classList.add("in"); }); };
+            if (layer.complete) go(); else { layer.onload = go; layer.onerror = go; }
+            setTimeout(function () { bandImg.src = layer.src; bandImg.alt = n.title; setTimeout(function () { if (layer.parentNode) layer.parentNode.removeChild(layer); }, 60); }, 950);
+          } else { bandImg.src = IMG + cover + ".jpg"; bandImg.alt = n.title; }
+        }
+        nextEl.innerHTML =
+          '<span class="kicker">' + kick + "</span><h2>" + n.title + "</h2>" +
+          '<p class="feature-meta">' + when + " · " + n.place + "</p>" +
+          "<p>" + (n.description || "") + "</p>" +
+          '<div class="next-actions"><a class="btn" href="' + pageOf(n) + '">' + (lang === "he" ? "לפרטים על המסע" : "Journey details") + "</a>" +
+          '<a class="link-arrow" href="journeys.html">' + T.allJourneys + "</a></div>" + nav;
+        requestAnimationFrame(function () { nextEl.classList.remove("is-fading"); });
+      };
+      if (animate) {
+        nextEl.classList.add("is-fading");
+        setTimeout(render, 380);
+      } else render();
+    };
+    if (journeysAhead.length) {
+      showNext(0, false);
+      nextEl.addEventListener("click", function (ev) {
+        var t = ev.target.closest(".next-arrow, .next-dot");
+        if (!t) return;
+        showNext(t.hasAttribute("data-i") ? +t.getAttribute("data-i") : ni + +t.getAttribute("data-dir"), true);
+      });
     } else {
       var band = document.getElementById("next-band");
       if (band) band.hidden = true;

@@ -555,7 +555,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
   .slider-controls { top: auto; bottom: 22px; }
 }
 /* Home "who I am": wider, less tall photo */
-#story + .section .split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
+@media (min-width: 781px) { #story + .section .split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; } }
 #story + .section .split .ph { aspect-ratio: 4 / 3; position: relative; top: 0; }
 
 #story + .section .split .ph img { object-position: 40% 45%; }
@@ -606,7 +606,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
 /* Ceremonies: taller header so the circle of people sits above the title */
 @media (min-width: 761px) { body[data-page="ceremonies.html"] .hero-photo-page { min-height: clamp(560px, 92vh, 860px); } }
 /* Journeys: wide landscape photo beside the intro */
-body[data-page="journeys.html"] main > .section:nth-of-type(2) .split { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; }
+@media (min-width: 781px) { body[data-page="journeys.html"] main > .section:nth-of-type(2) .split { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; } }
 body[data-page="journeys.html"] main > .section:nth-of-type(2) .split .ph { aspect-ratio: 16 / 10; position: relative; top: 0; }
 body[data-page="journeys.html"] main > .section:nth-of-type(2) .split .ph img { object-position: 62% 50%; }
 
@@ -1522,3 +1522,67 @@ body[data-page="sinai-2027.html"] .wa-page .wa-terms-rows .tr { grid-template-co
 @media (min-width: 760px) {
   html[dir="rtl"] .hero:has(.slide.active img.hp-meditation) .hero-inner { justify-items: end; }
 }
+/* inspiration round: glowing words, numbered offerings, moon in footer */
+.glow-line .gw { opacity: .45; transition: opacity 1.1s ease, color 1.1s ease, text-shadow 1.4s ease; }
+.glow-line.lit .gw { opacity: 1; color: #F6D9A8; text-shadow: 0 0 18px rgba(246, 205, 140, .55); }
+@media (prefers-reduced-motion: reduce) { .glow-line .gw { opacity: 1; transition: none; } }
+.el-num { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 3.4vw, 3rem); line-height: 1; color: rgba(247, 242, 231, .55); letter-spacing: .04em; margin-bottom: 2px; font-variant-numeric: lining-nums; }
+.photo-footer .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+.footer-moon { display: inline-flex; align-items: center; gap: 8px; color: rgba(247, 242, 231, .85); }
+.footer-moon .moon-ico { color: #F1DDB8; flex: none; }
+.footer-moon .moon-label { opacity: .75; }
+/* I Am That I Am section on the site colour, with a fine frame and a faded symbol */
+.vision-photo.vision-plain { background: var(--sand); color: var(--umber); position: relative; overflow: hidden; padding-block: clamp(84px, 10vw, 130px); }
+.vision-plain .kicker { color: var(--ochre); }
+.vision-plain h2 { color: var(--umber); text-shadow: none; }
+.vision-plain .prose p, .vision-plain .link-arrow { color: var(--umber); text-shadow: none; }
+.vision-plain .link-arrow { color: var(--ochre-deep); }
+.vision-plain .vision-frame { position: absolute; inset: clamp(22px, 3vw, 40px); border: 1px solid color-mix(in srgb, var(--ochre) 45%, transparent); pointer-events: none; }
+.vision-plain .vision-frame i { position: absolute; width: 22px; height: 22px; background: var(--sand); }
+.vision-plain .vision-frame i::before { content: ""; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%; background: var(--ochre); box-shadow: 0 -6px 0 var(--ochre), 0 6px 0 var(--ochre), -6px 0 0 var(--ochre), 6px 0 0 var(--ochre); }
+.vision-plain .vision-frame i:nth-child(1) { top: -11px; left: -11px; } .vision-plain .vision-frame i:nth-child(2) { top: -11px; right: -11px; }
+.vision-plain .vision-frame i:nth-child(3) { bottom: -11px; left: -11px; } .vision-plain .vision-frame i:nth-child(4) { bottom: -11px; right: -11px; }
+.vision-plain .wrap { position: relative; z-index: 1; }
+.vision-plain::before { content: ""; position: absolute; z-index: 0; pointer-events: none; background: center / contain no-repeat;
+  width: min(680px, 62vw); aspect-ratio: 1; top: 50%; inset-inline-start: 4%; transform: translateY(-50%); }
+.vision-plain.v-sun::before { background-image: url("img/sym/sun-fine.svg"); opacity: .16; }
+.vision-plain.v-sym::before { background-image: url("img/logo-clay.png"); opacity: .08; }
+@media (max-width: 759px) {
+  .vision-plain::before { width: 92vw; top: 18%; inset-inline-start: 50%; transform: translate(50%, -50%); }
+  html[dir="ltr"] .vision-plain::before { transform: translate(-50%, -50%); }
+  .vision-plain .vision-frame { inset: 12px; }
+}
+.vision-plain { overflow: clip; }
+.vision-plain .vision-bg { display: none; }
+@media (max-width: 759px) {
+  /* phone: the symbol stays in the middle of the screen while the text scrolls past */
+  .vision-plain::before { display: none; }
+  .vision-plain .vision-bg { display: block; position: sticky; top: 0; height: 100svh; margin-block: calc(-1 * clamp(84px, 10vw, 130px)) calc(-100svh + clamp(84px, 10vw, 130px)); z-index: 0; pointer-events: none;
+    background: url("img/logo-clay.png") center 55% / 86vw auto no-repeat; opacity: .12; }
+}
+/* offerings cards: fine inner frame with a small diamond at the top */
+.el-panel { border-radius: 2px; }
+.el-panel::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(247, 242, 231, .55); pointer-events: none; z-index: 3; }
+.el-panel::before { content: ""; position: absolute; z-index: 4; top: 6px; left: 50%; width: 8px; height: 8px; margin-left: -4px; transform: rotate(45deg); background: #F7F2E7; opacity: .9; pointer-events: none; }
+/* who is the shaman: symbol centred and smaller */
+.vision-plain::before { width: min(420px, 38vw); inset-inline-start: auto; left: 50%; transform: translate(-50%, -50%); }
+@media (max-width: 759px) { .vision-plain .vision-bg { background-size: 58vw auto; background-position: center 50%; } }
+/* next journey: click through the upcoming journeys */
+#next-event, #next-band .ph img { transition: opacity .28s ease; }
+#next-event.is-fading, #next-band .ph img.is-fading { opacity: 0; }
+.next-actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.next-nav { display: flex; align-items: center; gap: 16px; margin-top: 10px; }
+.next-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(247, 242, 231, .55); background: transparent; color: #F7F2E7; font-size: 1.15rem; cursor: pointer; transition: background .2s, border-color .2s; }
+.next-arrow:hover { background: rgba(247, 242, 231, .12); border-color: #F7F2E7; }
+.next-dots { display: flex; gap: 8px; }
+.next-dot { width: 8px; height: 8px; padding: 0; border: 0; background: rgba(247, 242, 231, .35); transform: rotate(45deg); cursor: pointer; }
+.next-dot.on { background: #E9C9A0; }
+@media (max-width: 759px) { .next-nav { justify-content: center; width: 100%; } }
+/* next journey: smoother change – photos crossfade, text drifts out and in */
+#next-band .ph { position: relative; }
+#next-band .ph img { transition: none; }
+#next-band .ph img.next-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity .9s ease, transform 1.4s ease; }
+#next-band .ph img.next-layer.in { opacity: 1; transform: scale(1); }
+#next-event { transition: opacity .38s ease, transform .38s ease; }
+#next-event.is-fading { opacity: 0; transform: translateY(8px); }
+#next-event:not(.is-fading) { transition: opacity .6s ease .1s, transform .6s ease .1s; }
