@@ -1590,3 +1590,19 @@ body[data-page="sinai-2027.html"] .wa-page .wa-terms-rows .tr { grid-template-co
 .next-actions .link-arrow { color: #F7F2E7; border: 1px solid rgba(247, 242, 231, .6); border-radius: 999px; padding: 10px 22px; text-decoration: none; background: transparent; transition: background .2s, border-color .2s; }
 .next-actions .link-arrow:hover { background: rgba(247, 242, 231, .12); border-color: #F7F2E7; }
 .next-actions .link-arrow::after { display: none; }
+/* Ganga page: station chapters (photo beside text, alternating), day notes, poem */
+.wa-stations .wa-station { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.wa-stations .wa-station + .wa-station { margin-top: clamp(48px, 6vw, 80px); }
+.wa-stations .wa-station:nth-child(even) > .wa-frame { order: 2; }
+.wa-stations .wa-station h2 { margin-bottom: 14px; }
+.wa-stations .wa-frame img { width: 100%; height: auto; display: block; }
+@media (max-width: 759px) { .wa-stations .wa-station { grid-template-columns: 1fr; } .wa-stations .wa-station:nth-child(even) > .wa-frame { order: 0; } }
+.wa-itin .day-note { font-size: .92em; opacity: .75; margin-top: 4px; }
+.wa-poem { font-family: "David Libre", serif; font-size: 1.22em; line-height: 1.75; margin-top: 26px; color: var(--ochre-deep, #8a3f24); }
+.wa-stations .wa-station-text { grid-template-columns: minmax(0, 760px); justify-content: center; text-align: center; }
+.wa-stations .wa-frame { aspect-ratio: auto !important; height: auto; }
+.wa-stations .wa-frame img { position: static; height: auto; }
+.wa-who .wa-list { list-style: none; padding: 0; margin: 0 auto; max-width: 720px; display: grid; gap: 10px; }
+.wa-who .wa-list li { position: relative; padding-inline-start: 30px; }
+.wa-who .wa-list li::before { content: ""; position: absolute; inset-inline-start: 6px; top: 0.7em; width: 3px; height: 3px; border-radius: 50%; background: transparent;
+  box-shadow: 0 -5px 0 var(--ochre), 5px 0 0 var(--ochre), 0 5px 0 var(--ochre), -5px 0 0 var(--ochre); }
