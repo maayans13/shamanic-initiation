@@ -1624,3 +1624,25 @@ html[dir="rtl"] .wa-credit-fig figcaption { direction: rtl; }
 .wa-page .wa-sym.wa-sym-ganga { height: clamp(64px, 7.5vw, 104px); }
 html[dir="rtl"] .wa-page .wa-sym.wa-sym-ganga { transform: scaleX(-1); }
 @media (max-width: 759px) { .wa-page .wa-sym.wa-sym-ganga { height: 52px; } }
+/* Ganga hero: title sits right at the snow line; phones show Shivling */
+body[data-page="ganga-2027.html"] .wa-hero-content { padding-bottom: clamp(170px, 30vh, 330px); }
+@media (max-width: 759px) {
+  body[data-page="ganga-2027.html"] .wa-hero-content { padding-bottom: 38svh; }
+}
+/* Ganga hero: keep the whole summit of Shivling in view (no cut at the top) */
+body[data-page="ganga-2027.html"] .wa-hero img { object-position: 50% 0% !important; }
+@media (max-width: 759px) { body[data-page="ganga-2027.html"] .wa-hero img { object-position: 52% 0% !important; } }
+/* English header: longer words + logo – keep every menu item on one line */
+.nav a { white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1360px) {
+  html[lang="en"] .nav { font-size: 0.98rem; gap: 9px; }
+  html[lang="en"] .nav a + a::before { margin-inline-end: 9px; }
+  html[lang="en"] .brand-name { font-size: 1.3rem; }
+  html[lang="en"] .site-header .brand-sub { font-size: 0.8rem; }
+  html[lang="en"] .site-header .brand-logo { width: 46px; height: 46px; }
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+  html[lang="en"] .nav { font-size: 0.9rem; gap: 7px; }
+  html[lang="en"] .nav a + a::before { margin-inline-end: 7px; }
+}
+@media (min-width: 961px) and (max-width: 1020px) { .nav { font-size: 0.92rem; gap: 7px; } .nav a + a::before { margin-inline-end: 7px; } }
