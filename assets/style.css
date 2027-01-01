@@ -1609,3 +1609,4 @@ body[data-page="sinai-2027.html"] .wa-page .wa-terms-rows .tr { grid-template-co
 .wa-credit-fig { margin: 0; }
 .wa-credit-fig figcaption { font-size: .72rem; color: rgba(43, 33, 24, .55); padding: 6px 2px 0; text-align: start; direction: ltr; }
 html[dir="rtl"] .wa-credit-fig figcaption { direction: rtl; }
+.wa-photo-credits { margin: 0; padding: 10px 16px; text-align: center; font-size: .72rem; color: rgba(43, 33, 24, .5); background: var(--sand); }
