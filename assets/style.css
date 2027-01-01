@@ -1606,3 +1606,6 @@ body[data-page="sinai-2027.html"] .wa-page .wa-terms-rows .tr { grid-template-co
 .wa-who .wa-list li { position: relative; padding-inline-start: 30px; }
 .wa-who .wa-list li::before { content: ""; position: absolute; inset-inline-start: 6px; top: 0.7em; width: 3px; height: 3px; border-radius: 50%; background: transparent;
   box-shadow: 0 -5px 0 var(--ochre), 5px 0 0 var(--ochre), 0 5px 0 var(--ochre), -5px 0 0 var(--ochre); }
+.wa-credit-fig { margin: 0; }
+.wa-credit-fig figcaption { font-size: .72rem; color: rgba(43, 33, 24, .55); padding: 6px 2px 0; text-align: start; direction: ltr; }
+html[dir="rtl"] .wa-credit-fig figcaption { direction: rtl; }
