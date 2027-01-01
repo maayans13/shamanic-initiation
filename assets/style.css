@@ -1610,3 +1610,17 @@ body[data-page="sinai-2027.html"] .wa-page .wa-terms-rows .tr { grid-template-co
 .wa-credit-fig figcaption { font-size: .72rem; color: rgba(43, 33, 24, .55); padding: 6px 2px 0; text-align: start; direction: ltr; }
 html[dir="rtl"] .wa-credit-fig figcaption { direction: rtl; }
 .wa-photo-credits { margin: 0; padding: 10px 16px; text-align: center; font-size: .72rem; color: rgba(43, 33, 24, .5); background: var(--sand); }
+/* phones: header side padding, so the English header (longer name + logo) fits */
+@media (max-width: 420px) { .site-header .wrap { padding-inline: 14px; } .site-header .header-tools { gap: 8px; } }
+@media (max-width: 420px) {
+  .site-header .brand-logo { width: 38px; height: 38px; }
+  html[lang="en"] .site-header .brand-name { font-size: 0.9em; }
+  html[lang="en"] .site-header .brand-sub { font-size: 0.62em; letter-spacing: .08em; }
+  .site-header .menu-btn { padding-inline: 11px; }
+}
+.wa-page .wa-sym.wa-sym-ganga { height: clamp(90px, 11vw, 150px); }
+@media (max-width: 759px) { .wa-page .wa-sym.wa-sym-ganga { height: 70px; } }
+/* makara (Ganga's vehicle): wide drawing, facing the text */
+.wa-page .wa-sym.wa-sym-ganga { height: clamp(64px, 7.5vw, 104px); }
+html[dir="rtl"] .wa-page .wa-sym.wa-sym-ganga { transform: scaleX(-1); }
+@media (max-width: 759px) { .wa-page .wa-sym.wa-sym-ganga { height: 52px; } }

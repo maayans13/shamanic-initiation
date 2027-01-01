@@ -43,6 +43,7 @@ window.EVENTS = [
     type: "journey",
     title: "To the Sources of the Ganga: A Once-in-a-Lifetime Journey",
     id: "ganges-2027",
+    page: "ganga-2027.html",
     date: "2027-05-16",
     route: "Delhi · Gangotri · glacier walking · Kalindi Pass (5,960 m) · Badrinath · Rishikesh · for experienced trekkers · help arranging flights",
     dates: "May 16 – June 5, 2027",
